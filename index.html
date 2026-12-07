@@ -2,682 +2,153 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#14090A">
-<title>Пиалиста</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170f18">
+<title>ПИАЛА CUP DRAFTS II — автономный драфт</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#14090A;--panel:#1D0F11;--panel2:#2A1416;--line:#4A252A;--ink:#F3E3C3;--paper:#FBF7EE;--muted:#B8A78C;--gold:#D9A23F;--red:#E5122B;--red2:#A3000F;
---tg-top:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));
---tg-bottom:calc(var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px));
---tg-left:var(--tg-safe-area-inset-left,env(safe-area-inset-left,0px));--tg-right:var(--tg-safe-area-inset-right,env(safe-area-inset-right,0px))}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,Arial,Helvetica,sans-serif;overscroll-behavior:none;padding-left:var(--tg-left);padding-right:var(--tg-right);min-height:var(--tg-viewport-stable-height,100vh)}
-button{font:inherit;color:inherit;cursor:pointer;border-radius:0;-webkit-user-select:none;user-select:none}
-button:disabled{opacity:.45;cursor:not-allowed}
-a{color:var(--gold)}
-.mono{font-family:"Rubik Mono One",Inter,Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0}
 
-/* шапка */
-body::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--tg-top);background:var(--bg);z-index:49;pointer-events:none}
-.top{position:sticky;top:var(--tg-top);z-index:30;background:var(--bg);border-bottom:2px solid var(--line)}
-.top-in{display:flex;align-items:center;gap:12px;height:56px;max-width:620px;margin:0 auto;padding:0 16px}
-.logo{width:38px;height:38px;border:2px solid var(--gold);overflow:hidden;flex:none;background:#f0dec0}
-.logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.7);transform-origin:center 34%;display:block}
-.ttl{min-width:0;flex:1;line-height:1.1}
-.ttl b{display:block;font-size:15px}
-.ttl small{display:block;margin-top:5px;font-size:9px;font-weight:600;letter-spacing:.24em;color:var(--muted)}
-.me-chip{flex:none;border:2px solid var(--gold);color:var(--gold);padding:6px 10px;font-size:11px;font-weight:600;letter-spacing:.1em;white-space:nowrap;background:transparent}
+:root{color-scheme:dark;--bg:#180b0c;--panel:#271315;--line:#472225;--ink:#faf1f2;--muted:#af9b86;--gold:#deb56f;--teal:#c7424f}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}a{color:var(--gold);text-decoration:none}.site{min-height:100vh;background:var(--bg)}.topbar{height:76px;border-bottom:2px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;background:#1f0e10e8}.brand{display:flex;gap:13px;align-items:center;letter-spacing:.12em;line-height:1}.brand-icon{width:38px;height:38px;border:2px solid #a77827;border-radius:0;display:grid;place-items:center;font-size:23px;background:#361a1c}.brand b{display:block;font-weight:600;font-size:18px}.brand b span{color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.24em;margin-top:6px}.top-center,.top-right{display:flex;gap:12px;align-items:center;color:#c9beaa;font-size:10px;font-weight:600;letter-spacing:.16em}.top-sep{color:#76383e}.live-dot{height:7px;width:7px;background:var(--teal);border-radius:0;display:inline-block;box-shadow:none}.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 114px)}.side{border-right:2px solid var(--line);padding:37px 18px;position:relative;min-height:650px}.side-label{font-size:10px;font-weight:600;letter-spacing:.17em;color:#907860;margin:0 13px 18px}.nav{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#b6a78c;padding:13px 14px;border-radius:0;text-align:left;font-size:13px;font-weight:600;margin:3px 0}.nav:hover{background:#34181b;color:#fff}.nav.active{background:#511b20;color:#f0ca87;box-shadow:inset 3px 0 #d9ac5e}.nav-end{margin-left:auto;font-size:11px;color:#c14451}.side-divider{height:1px;background:var(--line);margin:26px 7px}.profile{display:flex;gap:11px;align-items:center;margin:0 8px}.avatar{height:35px;width:35px;border-radius:0;background:#72262e;color:#f6ddb2;display:grid;place-items:center;font-weight:600}.profile strong,.profile small{display:block}.profile strong{font-size:12px}.profile small{font-size:10px;color:var(--muted);margin-top:5px}.muted{opacity:.65}.side-footer{position:absolute;bottom:38px;left:29px;right:25px;color:#8c745d;font-size:9px;letter-spacing:.14em;line-height:1.8;font-weight:600}.rule-line{width:35px;height:2px;background:var(--gold);margin-bottom:17px}.content{padding:42px clamp(24px,4.2vw,76px) 85px;max-width:1600px;width:100%;margin:auto}.eyebrow{color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.2em;display:flex;align-items:center;gap:10px}.dash{color:#833e45}.headline{display:flex;align-items:end;justify-content:space-between;gap:30px;margin:13px 0 29px}.headline h1{margin:0;font-size:clamp(36px,4vw,59px);line-height:1.12;letter-spacing:-.055em;font-weight:850}.gold{color:var(--gold)}.headline p{margin:12px 0 0;color:#bdb099;font-size:14px;line-height:1.5}.pill{font-size:10px;letter-spacing:.15em;white-space:nowrap;color:#e3c187;border:2px solid #7e3c42;background:#2c1417;border-radius:0;padding:10px 14px;font-weight:600}.hero{border:2px solid #72353b;border-radius:0;overflow:hidden;display:grid;grid-template-columns:1fr 180px;background:#341115;box-shadow:none}.hero-left{padding:27px 30px 25px}.hero-overline{display:flex;align-items:center;gap:9px;color:#e6c07f;font-size:10px;font-weight:600;letter-spacing:.18em}.pulse{width:8px;height:8px;border-radius:0;background:#e5bc75;box-shadow:none}.hero-num{margin-left:auto;color:#d88890}.hero-name{font-size:clamp(31px,3.5vw,51px);letter-spacing:-.05em;font-weight:600;margin:24px 0 13px}.hero-meta{display:flex;align-items:center;gap:14px;color:#dc959c;font-size:12px}.tier{padding:6px 9px;border:2px solid #8e765f;color:#ebc480;border-radius:0;font-size:9px;font-weight:600;letter-spacing:.13em}.hero-bottom{display:flex;align-items:center;gap:12px;margin-top:37px;color:#e6b4b9;font-size:11px}.progress{height:6px;background:#602026;border-radius:0;max-width:470px;flex:1;overflow:hidden}.progress i{display:block;height:100%;background:#f1c477}.hero-right{border-left:2px solid #a4374255;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#2e151888}.hero-right span,.hero-right small{font-size:9px;color:#da9097;letter-spacing:.15em;font-weight:600}.hero-right strong{font-size:65px;line-height:1.1;color:#f3d197;font-variant-numeric:tabular-nums;margin:8px}.hero-right small{font-size:9px;letter-spacing:0}.live-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:19px;margin-top:20px}.panel{background:#271315;border:2px solid #4c2428;border-radius:0;overflow:hidden}.panel-title{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:20px 23px;border-bottom:2px solid #472225;font-size:11px;font-weight:600;letter-spacing:.14em}.panel-title .gold{font-size:17px;margin-right:7px}.sub{color:#8e765f;font-size:10px;letter-spacing:0;text-transform:none;font-weight:600}.pick-list{padding:3px 22px}.pick-row{min-height:67px;display:flex;gap:12px;align-items:center;border-bottom:2px solid #442024}.pick-row:last-child{border-bottom:0}.pick-index{color:#a28b73;font-size:11px;font-variant-numeric:tabular-nums;width:35px}.pick-player{flex:1;min-width:0}.pick-player strong,.pick-player small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pick-player strong{font-size:13px}.pick-player small{color:#a7907a;font-size:10px;margin-top:5px}.rating{background:#5f2026;color:#e5c58e;padding:7px;border-radius:0;font-size:13px;font-weight:600}.pick-person{font-size:11px;color:#c1b49d;max-width:110px;text-align:right}.next-panel{padding-bottom:20px}.next-panel .panel-title{border:0;padding-bottom:9px}.next-name{font-size:24px;letter-spacing:-.04em;font-weight:600;margin:0 23px}.next-panel p{color:#b6a78d;font-size:12px;line-height:1.55;margin:12px 23px 18px}.quota-mini{display:grid;grid-template-columns:repeat(3,1fr);margin:0 23px 17px;border:2px solid #58292e;border-radius:0;background:#34181b}.quota-mini>div{padding:13px 8px;text-align:center;border-right:2px solid #58292e}.quota-mini>div:last-child{border:0}.quota-mini strong,.quota-mini span{display:block}.quota-mini strong{font-size:20px;color:#e4c286}.quota-mini strong small{color:#ae9a85;font-size:11px}.quota-mini span{color:#b6a78d;font-size:10px;margin-top:4px}.hint{display:block;margin:0 23px;color:#9c846b;font-size:10px;line-height:1.5}.login{display:flex;gap:7px;margin:0 23px}.login input,.search input,.person-input input,.admin-panel textarea{background:#1f0e10;color:#fbf8f2;border:2px solid #683136;border-radius:0;outline:none}.login input{min-width:0;flex:1;padding:11px}.login button,.primary{background:#e1ba76;color:#33181b;border:0;border-radius:0;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;font-size:12px}.login button:hover,.primary:hover{background:#f0cc8e}.choose{margin-top:20px}.choose-row{display:flex;align-items:center;gap:15px;padding:19px 23px}.search{display:flex;align-items:center;gap:10px;border:2px solid #683136;border-radius:0;padding:0 12px;color:#b19e8a;flex:1;background:#1f0e10}.search input{border:0;padding:12px 0;width:100%;font-size:13px}.ready,.not-ready{font-size:10px;font-weight:600;white-space:nowrap;letter-spacing:.1em;color:#d3636e}.not-ready{color:#9d846b}.card-results{max-height:330px;overflow:auto;padding:0 23px 18px}.card-result{display:flex;align-items:center;gap:13px;padding:10px 0;border-bottom:2px solid #442024}.card-result>div{flex:1}.card-result strong,.card-result small{display:block}.card-result strong{font-size:13px}.card-result small{color:#b4a489;margin-top:4px;font-size:10px}.card-rating{font-size:18px;font-weight:600;color:#edc98a;background:#472125;border-radius:0;padding:7px}.card-result button{border:2px solid #cf9530;background:#825e1f;color:#fff;border-radius:0;padding:9px 12px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600}.blank{color:#b19e8b;padding:42px;text-align:center;font-size:13px}.blank.compact{padding:18px 24px 28px;text-align:left}.notice{background:#5b1e24;color:#dfd8cd;padding:12px 15px;border:2px solid #8f775f;border-radius:0;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;font-size:12px}.notice button{border:0;background:transparent;color:inherit}.ghost{border:2px solid #76383e;color:#eecdd0;background:#35191c;padding:10px 14px;border-radius:0;font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:7px}.ghost:hover{background:#4b2327}.ghost.small{padding:7px 10px;font-size:10px}.board-wrap{overflow:auto;border:2px solid #592a2f;border-radius:0;max-height:74vh}.board{border-collapse:collapse;min-width:2920px;background:#271315}.board th,.board td{border-right:2px solid #4e2429;border-bottom:2px solid #4e2429}.board thead th{position:sticky;top:0;background:#472225;z-index:2;padding:14px;color:#e2bd7c;font-size:10px}.board tbody th{position:sticky;left:0;z-index:1;background:#472225;color:#e2bd7c;padding:10px 18px;font-size:11px}.board td{width:116px;height:76px;padding:9px;color:#a58e77}.board td small,.board td strong,.board td em{display:block}.board td small{font-size:9px;color:#9a8168}.board td strong{font-size:11px;color:#e7b8bc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:95px;margin:7px 0}.board td em{font-size:9px;color:#dfba79;font-style:normal}.board td.filled{background:#3c1c1f}.board td.current{background:#5d2c31;box-shadow:inset 0 0 0 2px #e5b869}.roster-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px}.roster-names{max-height:650px;overflow:auto;border:2px solid var(--line);border-radius:0;background:#271315}.roster-names button{display:flex;align-items:center;gap:10px;width:100%;padding:13px;color:#d4cbbb;border:0;border-bottom:2px solid #472225;background:transparent;font-size:12px;text-align:left}.roster-names button.selected{background:#521b21;color:#f1ce92}.roster-names button span{color:#957c64}.roster-names button small{margin-left:auto;color:#ca5e69}.roster-panel{padding:27px}.roster-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.roster-header h2{margin:9px 0;font-size:31px;letter-spacing:-.04em}.roster-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.roster-card{min-height:72px;border:2px solid #70262d;background:#40161a;border-radius:0;padding:11px 12px;position:relative}.roster-card .slot{color:#c5515d;font-size:10px;margin-right:9px}.roster-card strong{font-size:12px}.roster-card small{display:block;color:#d37a83;margin:6px 0 0 25px;font-size:10px}.roster-card b{position:absolute;right:12px;top:10px;color:#e5bd79}.roster-card.empty-card{border:2px dashed #5a2a2f;background:#2f1619;color:#957c64;font-size:11px;display:flex;align-items:center;gap:8px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.admin-panel{padding-bottom:22px}.admin-panel:first-child{grid-row:span 2}.admin-panel p{font-size:12px;color:#beb099;line-height:1.6;margin:19px 23px}.people-grid{margin:10px 23px 20px;max-height:495px;overflow:auto;display:grid;gap:7px}.person-input{display:flex;align-items:center;gap:8px;font-size:10px}.person-input>span{width:25px;color:#af9b87}.person-input>input{min-width:0;flex:1;padding:8px;font-size:11px}.person-input label{display:flex;align-items:center;gap:4px;color:#ab9680}.person-input label input{width:46px;padding:8px;font-size:11px}.admin-panel>.primary{margin-left:23px}.codes{margin:18px 23px 0;border:2px solid #be892d;background:#432023;padding:15px;border-radius:0;font-size:12px}.codes p{margin:8px 0 14px}.admin-panel textarea{display:block;margin:18px 23px;width:calc(100% - 46px);min-height:190px;resize:vertical;padding:12px;line-height:1.6;font-size:12px}.admin-panel code{color:#dfb978}.admin-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:16px 23px}.admin-actions span{font-size:11px;color:#ce6e77}footer{height:38px;border-top:2px solid var(--line);color:#8a4148;text-align:center;font-weight:600;font-size:9px;letter-spacing:.18em;padding:13px}footer span{color:#998066}.spectator .side,.spectator .choose,.spectator footer{display:none}.spectator .shell{display:block}.spectator .content{max-width:1550px}.spectator .top-right .desktop{display:none}@media(max-width:1100px){.side{display:none}.shell{display:block}.content{padding:30px 24px 70px}.topbar{padding:0 22px}.top-center{display:none}.admin-grid{grid-template-columns:1fr}.admin-panel:first-child{grid-row:auto}}@media(max-width:700px){.topbar{height:63px}.top-right .desktop{display:none}.headline{display:block}.headline .pill{display:inline-block;margin-top:20px}.hero{grid-template-columns:1fr}.hero-right{display:none}.live-grid{grid-template-columns:1fr}.hero-left{padding:23px}.hero-name{margin-top:20px}.hero-bottom{margin-top:25px}.roster-layout{grid-template-columns:1fr}.roster-names{max-height:170px}.roster-cards{grid-template-columns:1fr 1fr}.pick-person{display:none}.content{padding:27px 16px 70px}.choose-row{display:block}.ready,.not-ready{display:block;margin-top:12px}.panel-title .sub{display:none}.login{flex-direction:column}.admin-grid{display:block}.admin-panel{margin-bottom:18px}}
 
-.main{max-width:620px;margin:0 auto;padding:16px 16px calc(92px + var(--tg-bottom))}
+/* Приглушённая ночная палитра фирменного бордового и золота Пиалы. */
+:root{--bg:#180b0c;--panel:#281315;--line:#52272b;--ink:#f6efe3;--muted:#baab92;--gold:#d7a856;--teal:#a9947f}
+.site{background:var(--bg)}
+.topbar{background:#1d0e0fee;border-color:var(--line)}.brand-icon{width:46px;height:46px;border:2px solid #884047;border-radius:0;overflow:hidden;background:#f0dec0;box-shadow:none}.brand-icon img{width:100%;height:100%;object-fit:cover;transform:scale(1.7);transform-origin:center 34%;display:block}.brand b span{color:#dcb168}.brand small{color:#b6a78e}
+.top-center,.top-right{color:#c8bca8}.side{background:#1b0c0eaa}.side-label{color:#a38c76}.nav{color:#c1b59f}.nav:hover{background:#3a1c1f}.nav.active{background:#432023;color:#f0d8ae;box-shadow:inset 3px 0 #a18a72}.avatar{background:#582a2e;color:#f2d8ab}.side-footer{color:#a9947f}
+.headline p,.next-panel p,.admin-panel p{color:#c2b6a0}.pill{color:#e7cb9a;border-color:#884047;background:#3c1c1f}.hero{border-color:#863f46;background:#2a1416;box-shadow:none}.hero-right{background:#361a1caa;border-color:#9a495155}.hero-meta,.hero-right span,.hero-right small{color:#cfc6b5}.hero-num{color:#c7bba7}.hero-overline{color:#e2bf82}.hero-right strong{color:#eac88d}.progress{background:#5b2b30}.progress i{background:#dbb065}
+.panel,.roster-names{background:var(--panel);border-color:var(--line)}.panel-title,.pick-row,.card-result,.roster-names button{border-color:#51262a}.pick-player small,.pick-index,.pick-person,.sub{color:#b8a990}.rating{background:#612d33;color:#eed1a0}.blank{color:#c1b49e}.next-name{color:#faf6ee}.hint{color:#b8a990}.login input,.search,.person-input input,.admin-panel textarea{background:#1c0d0f;border-color:#79393f}.login button,.primary{background:#a58f79;color:#241113}.login button:hover,.primary:hover{background:#deb670}.card-rating{background:#52272b;color:#e9c88e}.card-result button{background:#6f343a;border-color:#9b8269}.ghost{background:#361a1c;border-color:#853f46;color:#f3ebda}.ghost:hover{background:#4b2327}.notice{background:#482226;color:#ede1c9;border-color:#927a61}
+.quota-mini{grid-template-columns:repeat(2,minmax(0,1fr));background:#31171a;border-color:#70343a;gap:1px;overflow:hidden}.quota-mini>div{padding:14px 12px;text-align:left;border:0;background:#371a1d;min-width:0}.quota-mini strong{margin-top:8px;color:#e8ca95;font-variant-numeric:tabular-nums}.quota-mini span{margin:0;color:#c9beaa;font-size:10px;line-height:1.35;letter-spacing:.055em;font-weight:750}.quota-mini strong small{color:#c9beaa;font-size:14px}.unlimited-rule{display:flex;align-items:center;gap:12px;margin:0 23px 16px;background:#371a1d;border:2px solid #70343a;border-radius:0;padding:13px;color:#cdc3b2;font-size:11px}.unlimited-rule strong{color:#e8ca95;font-size:21px}.roster-link{border:0;background:transparent;color:#e2c085;display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:600;padding:0}.next-panel>.roster-link{margin:16px 23px 1px}.panel-title .roster-link{letter-spacing:0;text-transform:none;white-space:nowrap}.live-roster{margin-top:20px}.live-roster-list{padding:3px 23px 13px}.live-roster-list>div{display:flex;align-items:center;gap:12px;border-bottom:2px solid #51262a;padding:12px 0;font-size:12px}.live-roster-list>div:last-child{border-bottom:0}.live-roster-list span{color:#b09c89}.live-roster-list strong{flex:1}.live-roster-list small{color:#bdb099}.live-roster-list b{color:#e8ca95;font-size:15px}
+.board-wrap,.board th,.board td{border-color:#56292d}.board{background:#271214}.board thead th,.board tbody th{background:#52272b;color:#e8ca95}.board td{color:#b4a489}.board td.filled{background:#452024}.board td.current{background:#6d3339;box-shadow:inset 0 0 0 2px #dbb065}.roster-names button.selected{background:#55282d;color:#f3d49f}.roster-card{background:#411e22;border-color:#8a4148}.roster-card b{color:#e9c78d}.roster-card.empty-card{background:#301619;border-color:#6a3238}.codes{background:#50252a;border-color:#998067}footer{border-color:var(--line);color:#a28b74}
+@media(max-width:700px){.brand-icon{width:40px;height:40px}.brand b{font-size:15px}.quota-mini>div{padding:12px 9px}.panel-title .roster-link{font-size:10px}.live-roster-list small{display:none}}
 
-/* нижняя навигация */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);border-top:2px solid var(--line);padding-bottom:var(--tg-bottom);padding-left:var(--tg-left);padding-right:var(--tg-right)}
-.nav-in{display:grid;grid-template-columns:repeat(4,1fr);max-width:620px;margin:0 auto}
-.nav button{background:transparent;border:0;border-top:4px solid transparent;border-right:1px solid var(--line);color:var(--muted);height:58px;padding:0 2px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.nav button:last-child{border-right:0}
-.nav button.on{color:var(--paper);border-top-color:var(--red)}
+/* Дополнения для автономной версии и навигации на узких экранах. */
+.mobile-nav{display:none}.entry{max-width:560px}.entry .login{margin:18px 23px}.entry p{margin:18px 23px;color:var(--muted);line-height:1.55}.admin-panel .field{display:block;width:calc(100% - 46px);margin:10px 23px;padding:11px;background:#1b0c0e;color:#f6efe3;border:2px solid var(--line);border-radius:0}.admin-panel .field:focus,.login input:focus,.search input:focus{outline:2px solid var(--gold)}.admin-panel .actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 23px}.admin-panel .actions .primary,.admin-panel .actions .ghost{margin:0}.admin-panel .help{margin:8px 23px;color:var(--muted);font-size:12px}.admin-panel .warning{color:#cfc5b4}.admin-panel .codes-table{margin:12px 23px;max-height:280px;overflow:auto}.codes-table table{width:100%;border-collapse:collapse;font-size:12px}.codes-table th,.codes-table td{padding:8px;border-bottom:2px solid var(--line);text-align:left}.codes-table code{user-select:all}.person-input input{min-width:0}.panel-title button{font-size:11px}.hero-meta{flex-wrap:wrap}.live-roster{margin-top:20px}.roster-link{border:0;background:transparent;color:var(--gold);font-weight:600;cursor:pointer}.roster-card strong{display:inline-block;max-width:calc(100% - 65px)}.quota-mini{grid-template-columns:repeat(2,1fr)}.quota-mini>div:nth-child(2){border-right:0}.quota-mini>div{border-bottom:2px solid var(--line)}.quota-mini>div:nth-child(n+3){border-bottom:0}.quota-mini span{font-size:9px;letter-spacing:.07em}.unlimited-rule{margin:0 23px 17px;padding:14px;border:2px solid var(--line);border-radius:0}.unlimited-rule strong{font-size:20px;color:var(--gold);margin-right:9px}.hint{margin-bottom:7px}.card-result button:disabled{opacity:.45}.top-right .ghost{white-space:nowrap}.notice{max-width:100%}.notice button{cursor:pointer}.admin-panel .export-note{font-size:11px;color:var(--muted)}.board td{min-width:118px}.board-wrap{max-height:74vh}.offline-banner{padding:10px 22px;text-align:center;background:#432023;color:#ead2a8;border-bottom:2px solid #94454d;font-size:12px}.choose-row .search{min-width:0}.card-result{gap:10px}.card-result>div{min-width:0}.card-result strong{overflow-wrap:anywhere}.small-muted{color:var(--muted);font-size:12px}.roster-names button{cursor:pointer}@media(max-width:1100px){.mobile-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:#1b0c0e;border-bottom:2px solid var(--line)}.mobile-nav .nav{width:auto;flex:0 0 auto;margin:0;padding:10px 12px;white-space:nowrap}.spectator .mobile-nav{display:none}}@media(max-width:700px){.offline-banner{line-height:1.4}.admin-panel .actions{display:grid}.admin-panel .actions button{width:100%}.card-result button{padding:8px}.quota-mini{grid-template-columns:1fr 1fr}.roster-cards{grid-template-columns:1fr 1fr}.topbar{padding:0 12px}.brand b{font-size:14px}}
 
-/* блоки */
-.eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:8px}
-.eyebrow::before{content:"";width:9px;height:9px;background:var(--red);flex:none}
-h1{font-size:clamp(22px,6.4vw,30px);line-height:1.15;margin:10px 0 8px}
-.lead{color:var(--muted);font-size:14px;margin-bottom:16px}
-.banner{border:2px solid var(--line);border-left:6px solid var(--gold);background:var(--panel);padding:14px;margin-bottom:16px;font-size:14px}
-.banner.err{border-left-color:var(--red)}
-.banner b{display:block;margin-bottom:4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.banner p{color:var(--ink)}
-.banner small{display:block;margin-top:8px;color:var(--muted);font-size:12px}
-.cta{display:block;width:100%;margin-top:12px;min-height:50px;border:2px solid var(--red);background:var(--red2);color:var(--paper);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.cta.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.filter-row{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:0 23px 19px}.filter-row label{display:flex;flex-direction:column;gap:6px;color:#beb19a;font-size:10px;font-weight:600;letter-spacing:.1em}.filter-row select{min-width:105px;border:2px solid #74373d;background:#1d0e0f;color:#f6f1e6;border-radius:0;padding:10px 12px;font-size:12px;outline:none}.filter-row select:focus{border-color:#ddb56f}.filter-row .ghost{height:37px}
 
-.chips{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:1 0 auto;border:2px solid var(--line);background:transparent;color:var(--muted);padding:9px 7px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.chips button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.tzline{font-size:11px;color:var(--muted);margin:-4px 0 14px;letter-spacing:.04em}
-.day{margin:22px 0 10px;display:flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.day::after{content:"";flex:1;height:2px;background:var(--line)}
-.day:first-child{margin-top:4px}
-.empty{border:2px dashed var(--line);padding:26px 16px;text-align:center;color:var(--muted);font-size:14px}
-.note{font-size:12px;color:var(--muted);margin:6px 0 16px}
-
-/* карточка матча */
-.m{background:var(--panel);border:2px solid var(--line);margin-bottom:14px}
-.m.open{border-left:6px solid var(--red2)}
-.m.locked{border-left:6px solid var(--gold)}
-.m.dim{opacity:.8}
-.m-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-.m-h .stg{color:var(--gold)}
-.m-h .x2{color:var(--paper);background:var(--red2);padding:1px 6px;margin-left:8px;letter-spacing:.06em}
-.m-t{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:16px 14px}
-.tm{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0}
-.bdg{width:46px;height:46px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font:12px "Rubik Mono One",Inter,sans-serif;color:var(--gold);overflow:hidden}
-.bdg img{width:100%;height:100%;object-fit:cover;display:block}
-.tm b{font-size:14px;line-height:1.2;overflow-wrap:anywhere;font-weight:600}
-.tm small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-.vs{font:12px "Rubik Mono One",Inter,sans-serif;color:var(--muted)}
-.sc{font:28px/1 "Rubik Mono One",Inter,sans-serif;color:var(--paper);white-space:nowrap;text-align:center}
-.sc i{font-style:normal;color:var(--red);padding:0 4px}
-.sc small{display:block;margin-top:8px;font:600 10px Inter,sans-serif;letter-spacing:.12em;color:var(--muted)}
-.pk{padding:0 14px 14px;display:grid;gap:8px}
-.lbl{font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
-.lbl em{font-style:normal;color:var(--gold)}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.seg button,.num button{min-height:48px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px}
-.num{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.num button{min-height:46px;font-size:14px;padding:0}
-.seg button.on,.num button.on{background:var(--red2);border-color:var(--red);color:var(--paper)}
-.m-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);min-height:40px}
-.m-f .sv{font-weight:600;color:var(--gold);white-space:nowrap}
-.m-f .sv.bad{color:var(--red)}
-.m-f .cd{min-width:0}
-.res{padding:0 14px 12px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.my{margin:0 14px 14px;border:2px solid var(--line);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px}
-.my .lab{font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;width:100%}
-.my .tags{display:flex;gap:8px;flex-wrap:wrap}
-.tag{border:2px solid var(--line);padding:4px 9px;font-weight:600;font-size:13px}
-.tag.ok{border-color:var(--gold);color:var(--gold)}
-.tag.no{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}
-.pts{font:18px "Rubik Mono One",Inter,sans-serif;color:var(--muted)}
-.pts.win{color:var(--gold)}
-.crowd{margin:0 14px 14px}
-.bar{display:flex;height:10px;border:2px solid var(--line);background:var(--bg)}
-.bar i{display:block;height:100%}
-.bar .h{background:var(--red2)}.bar .d{background:var(--gold)}.bar .a{background:var(--ink)}
-.cl{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:11px;color:var(--muted);flex-wrap:wrap}
-
-/* история и расписание */
-.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid var(--line);background:var(--panel);margin-bottom:10px}
-.sum>div{padding:14px;display:flex;flex-direction:column;gap:7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
-.sum>div:nth-child(2n){border-right:0}
-.sum>div:nth-child(n+3){border-bottom:0}
-.sum b{font-size:26px;line-height:1;color:var(--paper)}
-.sum span{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.hx-t{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:14px;text-align:center}
-.hx-t b{font-size:14px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
-.hx-t b:only-child{grid-column:1/-1}
-.sc.sm{font-size:22px}
-.lnk{flex:none;border:2px solid var(--line);background:transparent;color:var(--ink);padding:7px 12px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.sgrp{border:2px solid var(--line);background:var(--panel)}
-.sgrp>:last-child{border-bottom:0}
-.sr{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:inherit;padding:11px 12px;font:inherit}
-.sr-t{font:600 13px Inter,sans-serif;color:var(--gold);letter-spacing:.04em}
-.sr-n{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
-.sr-n b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
-.sr-n i{font-style:normal;color:var(--muted)}
-.sr-n .mu{color:var(--muted);font-weight:400}
-.sr-m{min-width:0}
-.sr-m small{display:block;margin-top:3px;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.sr-s{max-width:84px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
-.sr-s.ok{color:var(--gold)}
-.sr-s.todo{color:var(--red)}
-.sr-sc{font:16px "Rubik Mono One",Inter,sans-serif;color:var(--paper);text-align:right;white-space:nowrap}
-.sr-sc small{display:block;margin-top:5px;font:600 10px Inter,sans-serif;letter-spacing:.08em;color:var(--gold)}
-button.sr{cursor:pointer}
-
-/* таблица лидеров */
-.board{list-style:none;border:2px solid var(--line);background:var(--panel)}
-.lb{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 14px 12px 8px;border-bottom:1px solid var(--line);border-left:6px solid transparent}
-.lb:last-child{border-bottom:0}
-.lb .rk{font:15px "Rubik Mono One",Inter,sans-serif;color:var(--muted)}
-.lb.top3 .rk{color:var(--gold)}
-.lb .nm{min-width:0}
-.lb .nm b{display:block;font-weight:600;overflow-wrap:anywhere}
-.lb .nm small{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.lb .pt{font:18px "Rubik Mono One",Inter,sans-serif;color:var(--paper)}
-.lb.me{background:var(--panel2);border-left-color:var(--red)}
-.mecard{border:2px solid var(--line);border-left:6px solid var(--red);background:var(--panel);padding:14px;margin-bottom:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
-.mecard .big{grid-row:span 2;font:34px/1 "Rubik Mono One",Inter,sans-serif;color:var(--paper)}
-.mecard .big small{display:block;margin-top:6px;font:600 10px Inter,sans-serif;letter-spacing:.14em;color:var(--muted)}
-.mecard span{font-size:13px;color:var(--muted)}
-
-/* правила */
-.rules{display:grid;gap:12px}
-.card{border:2px solid var(--line);background:var(--panel);padding:14px}
-.card h2{font-size:13px;margin-bottom:10px;color:var(--gold)}
-.card p,.card li{font-size:14px;color:var(--ink)}
-.card ul{list-style:none;display:grid;gap:8px}
-.card li{padding-left:16px;position:relative}
-.card li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--red)}
-.pt-table{width:100%;border-collapse:collapse;font-size:14px}
-.pt-table td{padding:9px 0;border-bottom:1px solid var(--line)}
-.pt-table tr:last-child td{border-bottom:0}
-.pt-table td:last-child{text-align:right;font:600 15px Inter,sans-serif;color:var(--gold)}
-
-/* уведомление */
-.toast{position:fixed;left:50%;bottom:calc(76px + var(--tg-bottom));transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 16px;font-size:13px;font-weight:600;border:2px solid var(--bg)}
-.toast.err{background:var(--red2);color:var(--paper);border-color:var(--red)}
-.loading{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.08em}
+/* ПИАЛА CUP: стиль редактора, ночная палитра. Ink #14090A, бордо #A3000F, алый #E5122B, золото #D9A23F, крем #F3E3C3 */
+:root{color-scheme:dark;--bg:#14090A;--panel:#1D0F11;--line:#4A252A;--ink:#F3E3C3;--muted:#B8A78C;--gold:#D9A23F;--teal:#E5122B}
+*{border-radius:0!important}
+body{background:var(--bg);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif}
+.site{background:var(--bg)}
+.brand b,.headline h1,.hero-name,.hero-right strong,.roster-header h2,.next-name,.quota-mini strong,.unlimited-rule strong,.card-rating{font-family:"Rubik Mono One",Inter,Arial,sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:0!important}
+.headline h1{font-size:clamp(24px,3vw,42px)}.hero-name{font-size:clamp(22px,2.6vw,36px);overflow-wrap:anywhere}.hero-right strong{font-size:46px}.roster-header h2{font-size:24px}.next-name{font-size:18px}.brand b{font-size:15px}.card-rating{font-size:16px}.quota-mini strong,.unlimited-rule strong{font-size:16px}
+.login button,.primary{background:#A3000F;border-color:#E5122B;color:#FBF7EE;text-transform:uppercase;letter-spacing:.06em}
+.login button:hover,.primary:hover{background:#B8101C;filter:none}
+.card-result button{background:#A3000F;border-color:#E5122B;color:#FBF7EE}
+.pill{color:#D9A23F;border-color:#D9A23F;background:#2B1013}
+.live-dot{background:#E5122B}
+@media(max-width:700px){.headline h1{font-size:22px}.hero-name{font-size:20px}.hero-right strong{font-size:32px}.roster-header h2{font-size:20px}}
 </style>
 </head>
 <body>
-<div id="app"><div class="loading">ЗАГРУЖАЕМ…</div></div>
+<div id="app"><div class="empty">Загружаем карточки…</div></div>
+<script id="card-pool" type="application/octet-stream">H4sIAK9K92oC/5V92XIbObbtrzD65XRHtDuqXG27+pEaLMkSJR1Kto994j6ATIiEmEyocpCK/Pq7FpADgNxZN+5LVUURykRi2OPaa//v//7tvMxNsZldKpWrIvvbP/92YXP86z+//vNvD49/+z///N+/XR9yo4rZYqVeXrQ0YGmz0gw//PLPv52eLdwvd021V4Wenen9Suc6GtP+8TdTm2Kr4j/3f32pyvIwu8YDpD9cmPVW6Xx2l5sqHrD0f36vR9PyP9yovcGkfqi9yuM//O5+/9Jkenaicy7MVu3jR8z9Mx63ZqWaenZqm7K2pooGXVz79xhbYIILXVXDPH7/z/CQ7yZ3S3uv1lsbjzhxA26bwuLvi0xX0c83/ufr7SsXYXb9qkpVV7utxuPigf6LTko+6LMuCzV6VjeZC8wkb8zGzM5sUaiy2e/jZ7VfdaFWpeFnqY3KsQOVNPFvpjBr01SzL01hbCnN6aYx1ezMqOPw4+/40U/mi622DT7M7Pf4wmhEd7a+YOHuVrnaRb+2kzzTaxzn2dKstfjHfuX3sweVYx/jId0XlBuTz17xlDPzvJOGfLHKzm71a7gEv/enbL7eluoJF2tn9iYasPR/fqZeTTZbqoOSvmCpXrbRxXCr45dujiNf2WL46dPwZ81Kc8aqin5tZ3zS7NTB4qt3Kvq5Pfhn+LGefX1Re71WhZWe8MUWqt5iUR7VVvydl2q2aCoDeRIP6M5ZqTe2nF1bSATpC25wrVSJY69KSAZ9jMb0d3+nMcBscJ6lZ9yatc3t7ESVuMXJNPwsPutMlxg1+6byV11mWhqEKfzRYBOsuJgLC+GgM56hZC1aAcRZzB7W29zWtS5Xer2THnNmIY3MbvZwtCtbHXMVHJaPw7LNc/0nL285u6rCM/9xWBS3YLO7TG+UKrP4KYtADlw0Zg+BER7bYcgCwkxXs1OFq5PZeER7eb6ZXY0dvDjYnS6Tp3QqAae6mJ1udbmLP6c9aZ9zW1LyfTdlfRS/97w4DhLrKM30YY11nS3Wj1xAdZCG9Lt8xi9ex5/TCtGTUu91Gf/1Sbeg+NNTVRa60uv1Nv6S9qhhX6oKcyx53KraFkZ61JfGCfp5DkmdfE27YveqmZ02K1VWZmou+H3dJCd6+A5Io2J2gWFGSfP8XOpiZ/QMqg13eCOullpxksvGiOt9pitTQpfbRktbembsBqtlq1p8/6nNNRRdHq31h2C/94ZLJN37D/1Dvtgyo740692TDY/4MGReQB1Duz9gV4uDjYa0M/0BnW1mj1BiGtZJFU+nPVt+Rx8h7XITDzjrxJgqTD37n20kS4MBS94AjHrVxUqXoRILBl02WLPzHWygnY4GtKfiQZdb2/DGlqqqDtKQa1uUKpvdKJMubadndGGOs69Fpl6lv/8Mo+HP2S1E/lZJSwFVvIPMwMHNjM3jEcHZvGj01ki/3kDnzBY0EdfS46/1K4TWGQyusjkUWjwb0KGUJjQ3CrvJG3Ep53gDVN8Sh9jW0ptww6ATzg6rSDMFr+F3wGR53DZlYPUFS7UwOMMPryZXpXT0LkpImTyLz1xr0Jzj80e3c1ikr4UyswezD5X68GCIQYi42Y19Sa5FN3Ov9RNTJFgbJ8mq2Q2kri5qLZ2SExyiXB+oM6E740nedHYxZB0Ud1Nk4iO+mTX1wl1l9ltdSAt4YiHh1graX1EDDUP+HewjFB0sw4VaQ1zC0KnDU/3vfjfPj7jDOPtV8hQ/FTgF0Or4mAY3vIhGDHIbxz7dkeH537GTEA/ljAKlkN6xsOWG4tJudFnFAzqZhvnDoJpTbVfpQzoxofUaIhmWRPyMdk2/QMPuDxC6uyb6ud2S+y1s1M8204U4gWsN9Tn7YfIsFOnBAGei3Cv5R+8RrHF7VbE2oWILFkEVDZyBG7tWNT0m8Ru/5yqDEQyB+lnlaxve8n9HNtustcsr6Vvn1H284o/wlhosWCG/je7oYWOlR9BuhMd4UOVRrQLnj0PaIzo/7GkyQJ6+2LLW0jdfrUq1xVXn8VPykNMSB9epsyVVSGalV0G4b/TzDFLFFDsLV+7dA1yCtXQaW/vhv2GNYvkq6Wk/nKdi9yq6nf8eTC5dlrTbbVnKDzihsVVmMFkNzBTxztH85HRrZaWvfqR0mfWW6rt5Wbgh42O9hPVf1rMb/YaR9q3aGXEvWl0OwaqPo4s8fHcxe7D7fSIn2mN1jhdBtZnZ+VGLp3wBf0ZD7J82kbf17150P5rnZ+j62VKbZ3eTpaU5KQ8uRqKbfbw0y0VonP9sVlDTRSaf3C9N6XTYo0G4pJTW7d5o3KJLU6zVi4m/56bzKjHVuzyZRfexX+wWs1xfmHAtf+tneQFfHQGABaVzpiqEF8Ib/Vu/qHe4pXr2XdU7E9pPvwU7t9FQtg817nP4Jb8NH3uv6pJuD/YmdIx+C/yZut7CkZ1htnX6kPYmIryEC/2g4MSX8Uy7L3aXbHZRIGpxEAd0bnizj37uQixmjxNfQEBraQI46zta/9AT9+o1t9H1DT72/E8NTxJThQWs1sbGi9a7m38abwXjlXAZc5jSWS3NyonJ2V25UoU0KxeYYPjLSuvqBO3df+E45/lBevoconq2hIzDlTPS80+3rXib3UMuVek39xfLqYY5bLdn8THnDK7cZth+Jf2MMNQBKgWnMdeF9CEPNeZX5eoV6mdl6/Qp4fbCvrzQSjrKV9XaitP/XFLr4dfZY8n7Jo9yS+1MaPHnq8JsJJdm+EpnPsyusJPy79cIQlY0zE4p2qVLe/XqxHqhD9IiQcTCmrpUeS5tNe7YK579oJ5sYV+l9ZlDEMC4T2/xsvMJiyP2+KzZP0Fyxae6FVnOfjJQhE1mNvI19mp5Ab1bWGkP3VGe3UNzWekNnQRHtFSewqmqNM0P8Wq66DU26YzuaZOLF9Nbehdmtarefd+aWstnAfFqm81O7JsWN+o7fod0/6ngRr87h746SC9z23lf2lfELnJpR5bqiULvRidHsg8OdoGiB1si9LQV5TNsW1j5uDh2lx6rTvzS/Clml89Nvg8zA+Ha+ct1iYuysxPi8U8Y4bBC45m22gZ/LW63WvngXTkhKGn24+7jTsGp+Yx5wiUxlbgnt/91wUggkgjppvWuESxzWBhaF2/WZtK+uTt+io+ESpMu0anNDvAkdi/Br+/7r4RU1/hTGJTr0oZi4n0iT+3L1jksG0iLIrwo74fPudfQhLyOah3Gid73h2NBA3sf/dIHdwuDlXBh90sILGqIUpvQCxtmdA11ukcOBLd7Hw/oog6Ii2SITMAbZAQ9VCTDUx63GsbKOIb3vl+6BzgGlI+hSxAsXRdhhbG9C09pMFGrGRmAlwh1KS0IzUNoGIbxEEJZJ1vUBoQQW6GdCfe0sI30lPkqa3Y2g1683jZQ+KGsHCYzz5BS+L7F/tlksoso6vm4VQ2iHtIunToP3VCguyC/9Jgb0wYcx3rlfRSUeQfPExE7HpmHWm90IX1a61rA/y9CY+N9qOOgIr5pBCGU+Fk+T4d8EKJUWprLF4UNwBXDmam20kY79xdPyDJTyUvXxmaWMErjyN+wi53PBZcLstVKEznT+PlSj/zx8P7Q6HyuGCe9MZt6amkheB401I0RX4OrRoWG0xTvzfIk+NwLBpaTa37WGa1FQYkBp6YQT/UdIxOYx9426Yp+D0UKollHHiRpCJJja+fvIbCmnmD5G+mGQgY8M1+Kz612VhIFVzmupzPk1EG8xlfM9yBhqjbi3y8Qjc1zcb+8IYu4X5wJex+6TO70Lg/jHe3sj/xlC30BBQ91oyvpG/uk1klT7rAktTTN8wzRuQx5r5fKrkShyXOXNzMGPHeN9AjnfT3UsQc//P09gkXl7CeODryqnZGuAZJFCHvAJoWzzoCsJELgxL1S6CEaAP0OcXK00rrwpBsFawSnYFMY6YQ48fHOGcI7DNyvLGJZuOVVpaTJ9QfqDnuRm+SZyyC/NLvWiSjpF9ntI1IUGJTxkkFx20p6G+xKSOzGBZbExW7oRzWpDO0zCRUziBDHMOuwprIQxTtwdqDcIXKS09Uu0Z3huXmgcSALT+ePfzOvZkJ/OUULc+yg9+J6XZjG50WgBLVN9OSyD5k+dymoPNPSEZ/nDLhAZSANY0rRUIGKeMK3QPB9K82zNFmYnD4tUlocAVkKn/+VbGU+bV5BphkrLtZduWsK2BS7dTNxwNz5uoTJp2RVxUusM8Sx9E76gm+KgQlYQPTWTZYIxi4V59yNCwunL39NJcZiAC98oUCBam3inN77GBgD1+InBOxRlRMz3jUrAB3eIphEMGMfVP9c2i1+qkXdCCVQKSb9VwfxePCbKQ3ceZdEBjN/xdaKEvZG0z6GHKmPuwkZzBg14kGfcZRfotzir4MU3iuai3cwBVX0+xAOakaxyV8DlVvXB9p5W+nhLsX0ral2cfwl/HP/etxTWNc6HhIaMQisRIf3136JeijTKMQ6vMYfnFtd2/gJQ6w9V7QbzJsKw6LBKjhLNndm+k6vlPQSd/QQhM2V9BkMujAureUf4VHRIN/bykrP9lFMZ0jFDlP4jBpG/RJ+CBRBNKA99BcM18RP73Jg2ALcXwdoOkQDuhRAjIP6NbDyVyvjEB+FteLCdWiwa0BYks0ZElwI2ieIo1/DSAbW9Sf8jOiOhK9wpqFuZl+zMA/66yBjfQbycYsTUqXHqI8TA1eBc7hPNrfz7S0uImBLVRVahsPv7VW/NWq3VbV4CM9xghBNQnzgJQpnDDt0g5xOJfllv45AKTDazZM4EbXZwoxBdA+eZLPeJlPpEmBZ01qYe8hK3D1pSRwowuEsShg1lbSy3m5vYJfrQpou48DIymJdy1K6vA+WZn8DnOPCFNKSIIRRAQpUqF36gnkYlUGEqkokTJdZUg2+IUW7DV/g7PHZ9yjC8GsY6j5CLuSVvNS8cdcw6tapdItwG4ikq1JanVtYLxD+zc6EGMzwanQ2fhLbGkZcIz19CShDhNYZ5v8F+/OOuUgDiOiME66VNO7auEOHWNtbtWrKw7s4Lhmst3Nw5jBmoHfEY+4RRnNTv7slnENacxc+YPzgusmaSrr0/4NT6dPulTiLM9pV+PO8qfRrZJIPq/8AgAciB3XkHAeLT2sdtsQRYvE4+3unBPr/c7VBUh1Zjn+IMuda2bJhNsDulSRSEe5hcIPO1Zso0BEhgOterspms0mOdmcJOwBq46GOlwCpicsNhQNr/Bp4rkRg3ASRPofIktboEXIb7vRryaxtqh1PQsln9ZN8CfCZBzdF2qeyFMAhBWqUSn5CR/iExK1uJoQr7FOXTVqZ+pgM6TKge8RTTuWddt7S8+y6ZPYsvanzyF093aqVrWVLpc8BnWiTTqILajpvlSGGk9K+FdJ+AGABZADgR6sIZzF8LKIgSL9tZ4sd7ryi3pdlM8HLzGLv4STa3Igfzr1f8KZKL/Ix4ludWnZDuLrHzzUwHiE/C9kG2OqXben0a4zPGWaLZS0JUTmjgwk7SulS1ktMo2IjEcRsQjRRuA20lC5MLppg3+3z2iCpDMzm+qirQjRmrhDugLPzkmi0DmNumZZc6gopX2ALjWwtXDgvH05bmZpUXRzf684UxjIsbydv7vWLlubhY+2IoQOlUE2cgD8xzzh9khosN3oGJROnCX4Nojj81owOQhM588M0XJLoIP6yynhAYL8jgw+ReWTAWdbAQKHdI7+eapQ2Fs3g41qJx+GbzhSQpFAjf5hpg8l5J6acMA4N8eYPO6SwjKyFaT5qgm9h/drmaMTHAHuZwi9+DSGcGVPmAMJUha5k67wTHzh7pWqeRUO88+Pv4Qtl8oPOGOWefQOyeeRTdc4tMkjYUR2nBoNv6RGdJ/zk8Hj+EuD8GT6BYD7CIjbRiHYidxXxYjDbNo0+xs/oNQcRNqPP/SWyiF9V/NOyj84gvPNd5zE6+5fAhXdAFQZ4tqHmG6o8AHp5tVuK9Bxxwa00AWw9cQwPOLo6/r0rBNFM8cYLdNJhVeELPM3Oi3e3ujqURprkSaxUh7mdAyXgbVKoJdu8iH99axUkGRIxu2QD2n1EBgUhCsU9qPVWWkUafE3VRkyAZ4XQQ7xWqjf5JQjfQVseRvG9XwII7msckxgKdOAq0BpBsCvykX8JgxYw7AA5foukwbAjc1cBdGGRsRDXBFNnOVTqqg77wumbA9z0InQoglPhnEDIlBj/Euy5E3kaOoASNPIWh7cgsoLU4gPxbrUupA/xoukMlRBafIDLNDyqcpeArH6JtffVm02u302wTW8zfw2mZmkZsa6TH4d4gQPxfEHUT4sjEHl59cDTIjkqXXrOMvDyPQ47R3sF9+aamcQIGzxM8NwF9+f7F5U14nHp6wRO4eAnb1l2OE1IdgD5UH5ROJ1M1M+rkl5365x0wwTNsVS2MZLUujU7JuAJKS6SuNWwNxfNBkArgLkQQV7TJJGO2qmyANxCC18jcqS3yXHr7ecdMRZnwFYm1SHBkTxFLRvjmraQ7+ytFiGaw5efPTNb+8J8t7gPrOmArfBZy2LQO8lLhnLKrBIXpC8+c5nPCHD6S2j07OBr5zWS15mWZV7BcGjW6J2WJEwXyimbpyccfFkC4MQjm6PWW2mtep/a3SDx1Hkr9B31pEZM+3n1DKyaOBJ2ICa8J4gm/eR2f78x6lY7Dwo2dCpyOqmI3MvsDtuTiRfpFvm7p9kcijY9H/6LP+PAwr6h3LWbppAe4cUR6n5eYW7JJ/GKxweBNjgmxUGUSG195mmCEQ90x+EAIDnT9cwYi58KCOXsGqkOGB4QPLX8ufgNuZd9qgP6bENdNUBeq0KSB+clIguucoGmcXp/u+LWFvjMMtEnlUtyAIko8zLzULbkIcsIbkxposRrwwi9B+6+oBDqeIzg+78EWC8H6MmociZlNU3Ue0uEbyGqXsTIntVfQJaHfe4vAFItSj5QPe4FWZRbZH52jSjfjStaRJmXLcXzwtgvIlvMcPjiQllOwsjijV2sgYovjJYWwPmq9FO4EJX5izWCIFolJu1pJNix9el+hqV8hqlNV4AECVRW0r7PnUMFFEBDWVRrSdL1mWs3c2n1nAGJ0wcf7ynKvQyfdM4LeapekIbX0sJ1dt1S7RNTrX1Ha4/Nm01TJYZoYC5pvgRWvqrEIQPe8hTv02adWOw9rNRsGMW5aGonPo/i6w72qB2+6SjN9wpxXiMrsh4sxaDFgy2TPe7Oti1xC7rQnfSKbs3g7mWyVePT9EzRz04R+ZU/9gcCAIdx2eAvQeTbOEzxMb3RXZ06ItpP8OUQxFyJHtC9QsQWszyIFwK4uc3sig6+rCa5rUDGw79pZOGmmMqiTsC1gv9z5BmAqEo/t09/uYOUAniijYXgP2eeR61kb8bfh3mi10+Hmmsa26JD12e5S4s1P6Jo7kElZvUyLca9baIy5uGIfN005dpVre2MqAdh70IIAJ2Cp6BCZ6+Okv3dGTwPE6qQYNA0YhBs/xkwa20ucWesvIWqhrw/0NZZyb5Md5ZxbdbGTpplCMuajayvGRv5xmJs2Vvz0qGio/OsGfNvXqQbg6xZA/Nkq7f2TTRgrvUBCLvZLRROJX3IXY3tt7KzmdMUoIH8VqlSdIWIT956fa/yaV/sJ76yVAcl30efJ0KsAgnAUrY7rlWiB/sclAuVgOgh8KM+BWwQISqWsC9seRUN7GJ2BpV+sOKC1/DX9s7SHIUoz8IbGPxxW8hyomqopUCffAqoJJbR57tnL2Ir9SSqxnZ/25V9s1B0F/3UaTJfCncfgsQ/DXwSpz72i5itOCef36XJGKYhg79nNUIWmKzhH/sKvtkZIhbJiPYWAZe4RwTkmvZM7OgGKzuUTQBntkFUM35XmIK/1KiFjR/Sp4RcwaxYHhk8BtndVwS47dOTkXaR+O/ZTwdr1+JbfPzvEebrWlwRltUwqYOi8Fr61ha2EkMg3Wp3agdxPSYobLoMZ4u+Gg3Gjy7EU3jmF7GQPp3ibvawDRJiwSUBFNWuGOp92R6kjRz26JarExqu0fK4/Pia0EkmRd+xyqKQDi004JrGuz9BWpzwHczFeXqXeg3KMNVeH6U/7GbxgLte7LT0/g6CxBAhVF5Tip/z4JXZCWulxAGdGvqChEUlvecMfBFb4+p6MyVd7McDAmEzIqTl/f4C05ExDFDQvIYed3jougJtJqILkxz8m6ieHPl8Ky3Z44HihRlV+gy5dEROUAyT0ZuA/Ky19BAWeiAfQch0vX1TE6NaSwRRyDyskgtG+LBvapkHA+BsADRgNIMQ0ukgqooTDeGzgbilSIsBTaE4hX8CO+kQartwQzrs43k+kpjLOLdEePfESxbeBg69gmD6FB4GrwCgZmO0tBfOOsUqIAUQYTuCg+U3nOCHTEsHog2BgosnAo4HwgT+BkRVWwAvzhMrAFRrA9cvNMOClT7Do+lw1HEoIHgJId0EyR/CjGPwGcSwAZSDSSATcZCe8FmtUXlPPqjMyMflhOn52d0xOSwdsU4XJmDcPMQOB0+Ar05js8llqc/643pcoDq65qwdsrL6OjOaFXE2TqUFS+nQ4vfK/KmsuJ1WkZMHIwrn9udGOnfeFCNIOqy9DucBhqo1odEsLn4S39Si+C8JFxByGaFBpWCXnFDvr1QIew4X1oNjAILQBQtERLGCJzASlMrgvggNsIRZe+nEabhc7LUNApKRLMmRO3yE07tPjLMQqszdB6ClSu9zH9pGrmhew5dMTnGX9rCoGoITv7VP0jcwXFHNvpYrsxFPuKkIOptXADcW8r4SjDp/zRAGVdtG3NgAQZHUn0ej2tKiOSooknM4lMMjKXz2bPYV6FmkFfWsGzf2qW6qd4h56p28rA1hKz/Vi6qVrDpd0AkDXmCcVLV4KzwgAVYTAT/S0v7UCGkgkGB2ExLM5FuYa1bvtuLHYGcRaio20k2IMEzSgDkii4BW2tfVQTTd7zLAh3g0GYoKS6yCCZDWCpXtsonkC9PJpgWDa+KK9UmcC1Y2SCMGnPwXj/kfhQGCJXP16TAVTsKgfHiEOvUH239nZGHX4TeczyTN6AeZiE5ID2RCDGWoAbskgXazmSMTu9eHdKMGCjBWJs1zO2H+dBVoN/oZcEgtywngKIgbK6dMki0TgqmH1zkWzNK55Ji4A74emgxTDAgBKkzQZ3Lie/LI7IDUNxYYoVQIFATSrSj2vEYZcduE+97GF7xxP/bP2mHOp3H4aAJRxa9z9azwQ4lGEB3BNgZK/1iFEO3Ygwah0tneTBsLbRwMdr2sZT15zWeomyqJcgaDmFpnEhzmz8i87PJ9WFcBCBz6L6yi+WwP9XZiYR3LDuuadf2nFh3rC038DzHrO1L7ZUfRUQFAiRiKV0ZFlHQRXPLwxB7s3k5ung8uFuLfwxxX4rb76vMvCMzojQnLNMIFPx5pdcG4agqVCtBguYn5utTH44QXZViXVc26SA3pOivZvbZPDt66J4Cvlu1zlKTmyB2wTpdsHbu1kSVM0RCmHSbswjddM6qC3xHO2UX580C8X4BJDUtbq73oZrSmK0zjKk/EXM/1yREsareZOIu20M8RdBEtIJtb/Zl02v07wo25vDSV5948Z6J4C1xAYyZMBfo2gmfRnZgV2ZV0GMANJ30F15rSLo6eR0EM3AvinVn4F1lUv/cCowOKQBxHHu3vQXVLXW0ZPAWFBTzjsjGhh/17IJl9gu8bF+7V2rCO8VNALGr3Tegu/h7R7ZCp4bap4hd0LLJdRs9hR9fbSprtCVIRJN1SSNg1QeI7eA7R4oje1KHE+T0Qj75e/hR2foQp/RTwt7awF5Ww9oRDWmgkzObI7ho+9xGJqIp0hq8QTJU0YnFgRNExaLx7gJAIqtzd5/TwRm7Opaqt9PP53sOOocE3W3EiJ6UvwEaRiz5IA1zJT1JmFk7T1dUtdRN/RA+lb4ilpy6ppWMz5wG9BnpNhWQ/bke7Q0yOJoQctUuzSs9oy2Z44eAlbzMjnYyLhrGbMDwbTPKROZd7EmjUtbhZVXMAJ7Ah6RAO10qcRlcfCF1ixAN+ABHI7KvOxG2gfoKVm9WVdGg9aeSJSk5KXBLeudjS41vuynH1eXhoHXLl3r5o6WZco6IHPk1pHHmZ2ijxenviVRfF1OI7wGxXu2Af+CvlK3jtYhWPYeVFKI8co8wpmEPEx5N6j2WRJxYR3k1ypIaNIlTbpMvQLhX3GGUPyAVY8RWeswO1UEUtHqb/YYDQMe+qTSJThzAE2UrPEJ6qpW8EKzk4LWAUAGMkS6AOlZGWFIZjHuCuMfsWGnm/j4OqF022R2SnSlfj5iTyM1y0lyhY8WE+iHVBo3OzTT+6y67mebNHHVWGN727y2y8Nzf9qFeXoYHxfZA279KQGJFWPiMSSnrTg0aowxdrFIkD9XvKknDCKYeBuXCEOWrmOtIb24f2GMxH9GU00zD0dxliQKM7+yfrAaFpmsNLsmJduhlWSJOxTsDsHW5bOq0svyJALw5oBceRYdiCVoIrdJCMACa84cIgECDrMleRuXXEYLaiWhQNAMQ4UaXV7MVbS7/tAPmrc2klb2jh/bClFbfBOVhJFmJYZV8zC95phxGVnv4DGVskuUlXkZtGFhuO0vtexwR7gUzqI3qbV5XuZ2BDcpaV+ILOn0eodtNIs/RqFGAKRKWTBV4GfqSjA8uiYHPwliUrqb4kjAKhCoJNAtMV5XIntB134nselS92ZikwcFiibRJlexfqtbQvo6E9ni7zNGnXqE9aiwL5nPZL9kxMpCsog3hsnqQb4aPtOGkvL9IudbLqkZIfpCJr0SRq4RMQV5aUeYV4a1hyZFzNJYD9mfSYO8ox+GRtXbFoNiBogHMPXyFA5ge2TauUH/VRvDSuoAiFx6coXqretCxH6I4QwwPcAFQWIExW/B6QGFsXksQw+kr5WOD3xKsNy7txkVkgVGvxPnAN27qppVlFnA7B3ACZ4N08USBrEgdAKiH7GHF6x0Ij9MaO7+6nrBtQMGbe38pFUX3usJJHvZNFaOlidzuiVwv7JrstrhDD4e7XW+lTWp6SSypCVUu77eKY58jYZrJV4uLnF7YKSXeC8wYB0aaa3lIDtCuqwzYgDHtVi2vdJgQfIwb3YHo88YXrGLA3mWzKH2mrw/rbSc/38OnPzXa0Qu0mfGcZQenRB6KF4FVZDCcKTVhFmgfYf8T7b6RPQCAY1Xko0dOqFk30E9RJ5Q7AhaUoiE0UP9SR7kMGbpvdWwMm952sWdkkw/WAAVMk6lcmlCfW7Ouxka/a/MlxA43yUYFqZOwCkeIdKnFfwhqKYN8fNPKw15R8yMytp4yd3LogSp6evsXASOOpOs4rQl0pRStdJIrmJqAaw4FsqsS4DHmjDSnNNvLS9eTOCKnvyQEkOp6ePghCGJUFmzIKvP8eocysNAmIlQ21wU3YUSDSyUCp4DtRoNUQuiyav+f0PX9u8Xr7Kl6bR+04Y+zLHnDv1HrogZQ0wRyDNPNTVVjtFYnLNoZ3Ma3BiULDU9qjmeqNRcdzngNMz1iW9IglikJy12GITHKiCYDtAY8fMbcopspC4PNoKpoVE2vxTD3UdFKI2B6x04ZyyXdLWYJyMpVMA+gIirbe4kQSYSe96oYMNyS2gIY4pu/pr6tDSaHUIW8KUV+z1AdntijEOIi3Lkino9/Sm9iRGCnSFgIBtFeTNr9jPixDjpT4TDq0QbNOP6JT40zjN7ttrUpZopASGLJrYaiPtqm5O++DKqRx0XHc/feA8vQFB1XLwZKfOZiXHS/tS3r7O5FHAC3Bp4gIlu8AxtqNLsZJ30qoZq2SC1HWaYyy50cjAxBiM39CrG/MhFPOvBEthXzaMib5U4ghDe+ez75AWtMCl7+qzJkfL59GTnlnzMDMmXnI05SfjO9gmKcpm6OW44I/HEfUOA00bM6VLRpvijjwc9ZIOiGoyKkmIrtdwLXjcUw6PCQhPjxoLd9On4gGwHajxNhVu7RjD+6m4+l0Qm+ex+Ct4MRRghPITSoAbUZtvYLPvkIc8U8XGliJawfGDofviCuPoyvqCiyWJKxIxN5NvGwnEJ9rO30Y4UGpiQjSUhP2nCCWJUWwYNivsFO3Is3sJscZAaYyk00t7wieI0YGEZA4Fj2sJOJF/BQ2J3MdmB6rAwCcu4CMNIgpOLR03I4nik15trc7CAg5kHihnVvvv1C8j4DgKJwrlgyCD6qSnU9UVPoeWuJFylHag8uIyMom0f4RZdWN3keQp99TPJFPmMrhbfrsMe9Y5Fa4Ot8HBqGMbMN4JiSwl6jdSIN2pUUmJ/81mWqLjbhjnmcBoiCq4ozzFV1NwUnqq0aQ2vEt7s4j4Hpg4i6VGFPtqJj+m2mEStaOP7VD9CKrLItXJnJRKfDQZCo9dL2K98WbMEnS7Vh0ACEYhEmtfqSPPE+ha+ACDUrXVbYtDb8W5qmiIfVs5fyNK8UCFvhFsf2VeAbbVjEJ91w4AK3bckYiIKInxOMALPlJjf6ciOH2RrpmTz7YKIZ0XK6dLdp0XU/4O9avjsttpbJtmbROTDy0np4Nag8AEBDQlIlr0Y3w+fp3PtRzu7NNZsWAGUTIaxvffUNrDHllvJK8MEzsTHjFJKDBi9SULXTpOBCQpGaYR3zLghVOhCEksYOeGsSHKB9xvilOBGLR4DKflgdvpeCgs6vIK3tYiAFDQscyQj0KOaGEWa1YVPKlAUhYdrh9ZMWSqDRPrY0kpobqlbh1SCTlaLKc8gzLJ8dzGxGxn5DJxJtFKm9xRE9MTOHgKIysqmUF3uNMx937IqfRe8R+H4gG6q686MggHGnIArBk0kV0htpE+j1N3sOEUeCiWZKdtIgMiyQA8imIEK1dptUENGifPgXkfurZNX1rsuTPezmxotga9db49CmJsVyw/0eodT8F+RmHDQLJhqH5gJqkJqyrCh515liZbYhNGB6zZCzMpfKiX3tOFV82wOy5+CUezwoXJY9DQZ8Cgg/XdyJ7nnnSwvg1PQsS+C1OGTeJJzkoRcWkCTIDuRa/kSEtRHc3SDCESutTQFRfscLuzFKxbKQRaHVpPaThjyZZqr6BXuE6khXSN5D85NnR85XRz31oaE/y9Ug+Buvo2OMW+FUluz1Y3mtHouPdCS2tdBvWu7C6kg6tZ9C5yC2cVvEV1zZj97mw4jt4+g9y6SKxCBqwMiYRCd7hb05BrVOF6PVhHRysOykf+RSUqVTkcyl3EQJ/mITPOZ+hRFx6u8/cnJijraVXs9AXeTGkRSvxkKEmBMEAxzFUTTyeftxZg5Tv605Jr2htsxtDYz7EPg9PebSu3gKtghhkPVhpjKsfs6z2mM2fdSkNYUEQbqctpB8dPBoWU7qKXXT2T8cDXKlK3MRHsCWi8JWJ7YBfLdwlYgvAA19pcMEV0lVxVF9kxSh96Xpc8jQ8yXNePAADucXXvGnxXNITZKOi0ef0PHhEo9/tUK8TL1Wr9kkyrlv4zr3rwStOGUk4nJ3ngNM1WBMHBIDN60zJ2IQcHuENY9/kZvSaIf/jaG58T8BaHNKabj9NuTtqLa3bScgtHPz/S3Vgqv0SlTiFfINa8sOv7C4yIWsd68Y8y42kLz47ee/3N93UPkXrcIDgkgPH7U4cwZ7bZ1BXL/JHrMyKMdMyVTqplc3WCRFXcDDROcHU7BmnDuJnelGyMBOSBjj+feWgnmCMWxnpGg1s0qV8RdnuAj3aKsClop4y4TTaxo4YC61Ti8IAUSOmixDlezHJoRrIQ8A8Ro6pQt5SF2QgQCJTuZZ25HPeNhyx4gPOmWId8Q9Er+AVZ6Vpo6pErNyETdq4abghjaihWsgQvYQmE+UFWzKeGVkk/nhlnOLVbqz0haeem8pVkUl/TWQ9P5K9iU0UcfoUYIeJBHU1lKAck48VvCREByC3bZnaET0CrCXrwNnMjLjnAIw6qCDqa8R77iN9oOiJetAGJwJ1pK6mEC5PzcjGu1uTa9HEQ9CPjZE0ODVLWRvsmr2hViTmU7xqJ+y9g8fEmfFPSe0CySOqdwscgUZcucGneDge2JA5NTEW8erBXIzShsMndUVW14hlS0fBgYFTXqHgFQ8E+zhcNRSgyaRX3LStgh7YctzuxE1yuaaLlU3lU0e4UFWNo5L/rGpR1LYYjLQsdBjQtj1Eem0XY2yH3bsi5cK1XoVdTkMRZukxwzV9dGS10kv+u/Hha9AeRKju8Fa4/bjd2IOoOtUI6fhJqIW/5meK9+WG4Gnk/NEjQ/4IT9Jq66NoFnc1vgSKV7L8ZCnG7DMSNjtZo3lEAGI6UUOuYEBbbWx2ouGI0kIg0RWB73udT6g0UgHxSGf6HckhzFo2hrpy3FO1NhOf4tpGabYQLSfsKZrJnxmozGXvll9LG0I6D8BCQpjscofCqhIboudFadkyQfODZAYALxvxonVYrO8matsavA1UZaxCysTD/aNBEgHRmWOTior5wP6FmDEcv1w8WY7v+lav0k0Jeehy5WgWanSzFvXGDxcEaRJ7rOPsordDjVPEIeNPQfNf1+IppnmIzBT7gv+JeK1mvisTHRMmQbBdaCdWSafTBRxphKeXsBepK+3S0PB8UpM/6mv7EwJzY49KPhclLxniyujFvZWmOdx1qPFdajz2xjxSto5bDFJxLS5J39gobYUTLqtPa9wDfLyVz3ju4200JPFNsiKAEZhSFQRiKbeHzJEtimJvSWLInGgQRvUmojztRRGRv5/CtgCOO9OHqJUkg701i0gbys7sxEnyHf+E+EZHRYlOsITkzA9FxFYZacY2H0ZUYilqPQe/0uTvQh8rhqfg78rOShs7+okK7B1DhJvkGi5H/dzyTMnf1leDw5o+yHt54frWMUoNz0zttbzQTnjePeuJwJ0HBSyaSgxCdRHaNOA5+zv+/h/JMQfNbq0gZc3OiDqnRWmjSbPjspO3VL2VrkgGqY1il0eo4k9RtwU6EGy6kDg7XSbVJWOFOG2gAp3FmRCMByIf7cwc9R7LGU3cJCF4igM3XYAWSJpFG7mFwE5s2p6VD4qEjuOzLkR90GKD00hnUtb0ML5EvePqaEfts/iFyJzNzv8UjvPQwglkw6xlnbCSGKBl4y2TWHOhrvhJHrHMiJqmfQKyFw5VK8bf3EairnbC3nOaALlB8T76AGGHVxAPnK/bRZRrFIO8SX1zQNx0oWS/GOt030R5q09xs7lqlFEf5AEFjHQQe1Cxq/f6jOq4fGNlY8uNwIemLlF/SgmwB9nZweZTdgs0w6mpqimd7TolsIMPZG2+15NvcTWnjgYMSBTpVPwkoDYhwgsdRQIYYFhiMasJydjDCU8JvJfPXls7TdgJCI9Y1JyEwQZyfQrIB9ptaZw4pOdCNv9SlCY34VVp9ESEpyOSFOINy6ArN9W3A7+jYYSVRvlK0gtwoUL/bpTsC7ovwmGAVBF9cXYkSwA5QdykdDolr0slmlauX5Bwlk8XISKHxVwrJQf+Xe3JuMVrsHlklz04YD87F9VyXJ2hLNf5jd2LmWYDykebTJR0rSBm9HaHyJK4bg6A/cwg5etuZNsuwwbOCzDuaNE6RiiU2nHh/NdMjEW3pBhsTboqjXh2Xde3L1P2NenE1apL94lKXzMaAG70sPNiaOd14FdEpXJRoBG2LouJhpjkBiHKRnryN7Xmrp3ipohx+lsPvUHqSGfiAp7v26LS+WalMjmo5ntizX40sLh3oohoCVDTmpkwPcfm9jTWNDerjmE8wbUFeSIuEdnaNrkczPQwnHFiNUGndCVxc1p1ZIKdSBx2HSwc9YApxVl5wgDPTYBAgBLXoCtCgy8AwSIKpbZDI6NgqXVzE9/mvCbZs6I7/5qGxAJk2s71QlLPasKBefEdghAve9E7WTLVLJa4BHmefU3zbadBQ7zc9XXIJ/bf633UQ41C4d1cPX4GbsirMaPkR7ezjvsFmN0sxdh8CpG/uBFLB6wUVSLzgr54scysrN1doOSbTu5y18u4LQRIAH2fUgCEox6RXWGoy3uCatJket+jgzAQLJep5Tiyr+IWwKfDLOn+YutL+Sh2ER5iJ0XzxPeYcdzDoudwZokmL1wVsii624p4dJEhJ0GTJMxPYxCEXxFced4v2hCou5Ovv6v9gUHiUA3S/fiJ7BTyJR0V9dS9WLPsFJwWot65Z/MbtcEheh7rnZ4hDRXijtx3p3JxJk4msHmmlTNwwGu+EfTUpCq39/Q8uTcyqPmzNIVpV/Dh8R+xv9zRFSEMXNskBjuglUm6RBwGTPPUTU6gqmC9QGxwpcr/R5T9W9Q7NBQ93ZMebDVxRDN3yEWjpI9suBNIXKt4WM7YNR23aNVUR9kX83iHrKU1HkGNg8wteSSc7ye9yCcsQTmVhpNuukjQRpd/+SmuiYzgcHRfykQBYgJ7I+biO6qlC3Y3RyuBNB616HunQGrlUfvAME5OzPsSTd7fQKkXPOFj0OPn2ZDqZB8uw8dQ8KHkQc9cEyQdjzgJa7bQJXCvSW0Ujwn7NIEyOEl6fBy6jmvKngPjlWF7CTeim0jG0DHbptGyqtI3dYUvTzVxFLv4azraWETS2T88prvngA7MQzeb5AQVw4mVtGD424NrNCj9iBi467djnyppHbrA9f0Taqd2WvpMnNeDiksAPwY8kZuGrOCXQCVBTtTxO876iCozTOiplJRtBC/hsbkj11F4dD/GIHrgK3RdST8zJjz7WrBaqo6qqYeFCMCd28ZU0pa7hbzOFZkCxFNzDc7wGtZTqaRJtEQDeFGEu/kYRt1KR+PQNKX4GW3vDJBK5Vb+3VX3ntjkLAW9MV+dzrZBv3P3gZ0TQlvtlnjefShEgr26a1xzOroRCKEzkq7Fcc4lQNl3lEcKPtVBaz7nNDI3Vr4Xr4qKeIlSQ2muLQ1qgmr9GHjeQIi43pWvtpZe8M2HkLQRl5o5OFYz5CHC9mMatEzaZwf3su/PrFWhp04sZWXkioSXwpHg0i26YUBXHOO7NoBIx+7EW+Mwj4yEH6Tz4OErt3tIKCV9go8y8kwaaQk82YSnMRY3iKUYqOlEPinmGxpmMEdNF3sQK+kyPThth4waHvP0JAtp7Zpa2DCBF/7MNoynkM9r8T62lNwPZJh63kkjYONZUzMtZ2hp5eJGInfiaRaadZyc/hjGr+EwEcyLrgdRhuRjbyufvZnNFk0Z18xOiCKQNe1sr+SsZunIXz8zMQX5ocuXRED1e+ZgUyiSTb6lT6qSVAXUSSjFLKRXkOCLT3BAm/Tod2KSZrvj239T8oeQtPe/TkqjxYPDVsjk9UA224zf0R4O9jBGygrSoxe2s7/fuORDKAM4V6ZfYPsk17CDBXfAX1hdR+kWMLV6VVq9WYEJby/uLpAlsH69732QnuEdzxPwXUnfcg3WLYhKcttJywEL2xnYQD3t0NVYen7whHfI3Ix0aJ8xryiy+a3Qk0a6M75cBejzCND2MWJO9zYzm1yKgvuncZJd7/cRUPpj2j1nFFwPTgjbayOoYFimkpmV+J7BwIfO3jqOJ3HGP50L8GLrwuyk6Vyq/ZG9bdQ+ldRd95yuH9VKHbR04E+pp672e8AJcvEJThne281KFHSwJJ+e2BsSFCeoCwvbLEUatTwCQIfw5xv7NRVJg8Ngn9lAidGpOQHgOpde6a6xj7rQpip0La/wzo5QOR8DguYKCsDdROlmdQCxk1zJysnznZy5gD02Ms+tbPk5m+ZGA/QqzrItsvaOqJmwssHI40iJEp6XQTLOCRxEQKFo9tIs+tzsKY0/5m2+yKfNJZ4W6B2tI07e8AZZX9mBqbxIiqDv4v7ADr6NaM62DbNLgrPSY38SBVeWwCk2ubhwQKh54qsyE5XzKrXdbgbLZctWPquR9defd8bD71EsOeGiGQdBJtvhVjSe6KSyW0bEs/Bx3PPAGtFruQDvKmUybJ/ENhlYQImouYXpsU+t9e4dId8QrEFIzCmHszX12l5ssec7fBQNOt5yNGEFflDr5k024QuHKX6CNJKnvmQTLTQHz0wpCwrADwGzhTfUJPK3b3+WH3hxQYxdykc0oBQ/R1UyPOl0Gfsa9w3pfeYRl/PwyW2WnE1qHPlJbmQzED6T43kpwaUpX6vPhpcX8TbZrrl2vhsJ8BzsPWpuHCzuJSFdxNAvnAuXOh590Ac5gsscHdVEfQEGdVjFRr/IF6+tjEB82Dyptbgs7CvniRFLsxO9Dwf/df0Lc9nicCrYKWvp7AJyCdj77BoJtcRyvhnqspxX/pyp9Ayc9Mw4Lq+rswkP7hynCEbH1ogSoEWmoll0I+moofj3nkJMOhXnbI+LlK/dNZJE9u1IryPEXGJBtJX1KC+2B/GOf2ZpMJWgWRnxG+csxgLFJ0OxNj0uixBECI2s1rKX4SMoACgXO9EPeXS27HdSzhRYrnqbLHifwK19V20osri0K3R50MOFPDl6m1giQ2kXswqkTxOlDwkGfeNDFqgCP2LlQITLXwix/48BqJfTpftoClnh7uBWISjqmmuKNw2XDNgrB/EEYU+chw/XpVy/a4uar4GBfJK9bUJBH15gQyCsnIsPQkK/PDj8t6hQc8+cdM+zcFSiYmRabD/7Zp9B+6zEY+9Dj8SGy04/S9rhdzd78VJCaxVt78tKVjFoqHGXJW2cPoZgLMd885OVCckUhoYTszuYOpvRIyK2intNWLhoFnYZgetmW8jxQkbUSRaTyatoHavzZ5qoYWO8cJ2uO3Ps0dVBguCslq9DBVqZccg7iPp1ToSE4BtWhR19kMBmy4bUwOx6A6HNAxs1qVLLOq5tCGrzlzQA0Asbn2xwlDIrLX3PT5fsSWDA4ZVigOCLInv2lGLPCCK429nEk+mhOsqxsxg74Yny9HwmCUY+YdzS0zm1aztl2zgEfVwBF+otVMeOTfTT6PD6nqqbRO+IVhstDkDgdnKIr72M8yi/Obxu7gtxUZ4l+iWuESWXSvQ32rzZNQ5nnLwL7AjyJvESlK4b8m40buhi7XEZLif2YuV903Qwt0iUvij5Yrs2h59xW8a6Yx6B2ZF8KdROHEFNBUVVjhyD7gHMhSE7WtTvvAlZSA7OF5DlotoM8rqKWDU+JvyvzvxE1XdhjxP5FZfhvhTMpPlAjvXQIH6ZbURDrPUjkMXXh0l5ioAKq40vVZM8pP0cz3N5/vqsi4nMhYOcy9/JOgiWUeIwsRORdQaJA2eI83FdAzSBILeweKsWqyIusnIVZkuYLmqU0/sYpdvYgJZ0R0C+mgmd0CEdVzFDVGBZa2/10ogp5Xiwn/eJ2SjxNi7gy7GdJdlemPNnW4tMtLhaWgMAE5pSvA0+cE2CkwktS7410EvUVg6TedYEvTaF+P6vhTIpUC4IrbhWyeh7ZsOuqaFT9GyA+eFmv8lRlWZN7DXb8W3V6iDalHA+8kacm6O+h2H1hxh52wJjBrzO+XOzk0+Ns+vmOITi0szJi29IjYaE+Sq5dF30icxGKQ/TxxC6bFxFn414m0PfRj2zqButWlTEkBhaEK51IuByl0o+TF1UdwxLDQ3Uohn3Qxo0ds/PViZUmR8D1ggnMW9dF5eJLLED4xNrLIcZWjonW2RaPspQ1wk3X6CiDLf7rrRHUfw5S2vUtDuY/1em+8Z9rkYZpjlSUQi0NyvZ5fXY3EcKWkZ05XyWA99Z1Eq96Wykgrrj1+TubBj2OXec/6Kya8jkKW5dBxTtqOgS7qhA968cCA7V5YVsr12TnhsROPl8tcgiB5vB5q3E29KJ4M5LIt5r5MT0jheD1DhwuXG490pcHgdKWNhnsxYtZ9etKSWzGX5+VKaSQ7VoLk5XGuGgQk5sL9Wxxfca8fe71pZxuP5UqXcO+wqtzNk3g4FuU4u34ca+ErClnidiDo500zVMr8UL2WI3l4hsyhvnDXmy8MgmEIu7wX7Ablab1DY5CQuuHtTIXOuYxTOm0IAshnbKkmd0pl/JvCMb7ZXSPt/4NqlfN3btSFcnQBMulXdn2RH5DT9rOeLleXVXajdlh/4P4g2MsKO05o9RQHAAEwLqKXUpGtb+iq4L2iFevik57ugZUyFPdTqTDkumUfdRpA2+PsaE14YVVzDsXshis7Cj6O1JoIVpih6lFZ5Tbp7pLJlHd4ocxd+VZe1dJnvaDu4OF7WKKdICNdiTQvkjeQr+TSQxcjGe7bNulzbX4qH1Qvin2YsatQVXfwEkOZcDTJ7TA81cGgTVkTSS97iturlojntVTJtVd6BPfrGifIJnxhL7lG9qeEIHHvGNpIz8DG+QiqGl01Bn3qiRU98VznQkY+RwBbuGkoPXvgoqaq8W/HpVlTTJl2h1JR73Hs6IxqpKPCPe4P1matGXd2/3KPEbJCM6wJqYz+j6B2CoWqsjHRJRrKwyhsqO7Cup9hnRxWImosWA36Prc7EWbaMfAFaOuFE+BmUrnm73HoUt9URWhAxmT86FyxnZt80I9xAwuYl29vmr44Ys9EZOP/qKAPTwPJqJiIrnx6UFN8ou9lXJXRL5rEQwshKD2e3NuIHRm4kWSVuk47zWuAHvx6QaHVuOpsaiyOpLAYA7ttU0IKcnzyWzZa3+wjxhwEDLLhJZ11wA/ZSSVA7g8v7lbUnVQjvWFC16NODKqjvm1FIXorN+w1aI5ZjDNoj3/6lRBIF3/cSe5LksYnziA9QlOKBWTCt7WQpT61XJ+bPOm71BWKGwEwl0N9czunm5DLVzthaod/REaOdP1/ZAti3bFFGH+JWm4BmWrMuc7dhfbifrodZZFRekr+7vgikwO9KcVz9hpCYzz5U4cfh4G7nLo+YbH8PGOC5nyLDrdFq4P7++AHJawC+NfFB8J+uazapGQMzUx4b+XolIJ0cN9h3J2qkMG0BKW+I6cJ4M2qg1f3VlASHTT+iCqf4/oErf/xEd7CX7EG6avQ2xeB+G0JrDXgM5r0Jz8EPSkvI6d9ZgnDr+MCDVbEH+zsuEo/nDsMek+YeMY+UHIjVow2jUqpEe1eH008jS8Kz5zvHfkQkkpRYYBvGysvNWaId9GNL4XcuGE3R9sNKIc1/k701G4ppCT3gY1nEaX8NtKCPUzIeB/rndSz6KNU3AcKD+Q+lK+nwaMvqAjDZgJ5G1+yHo207L+xqQoX14Aj8MeY7mmXUkDNawzzEaRUlv8kkB68r5mQQrjLSOHpKhUbf9EuV1hs+jbQDzcMu0sMpKIy1TG2B/ZPgnatrxIcVuIY68qqRzeK2JLNiHZE/BNii6NSdAjWTSpz4+E1RIUJIOYXQfovTVjuQQz+IXFtRWQAhk6J18TE9UZyujjoVildSLqpIe41ogaeZIUfzXRJbWh0A8oB885ClqA7KoGd6HqLMD1Wu9jVEyHwagD1EwC9ckTJqr4zojsoL2dnLG4kYW8EWjcucPg5TzLHkamVxRInyJaHo/xIxu6FgaMy0Ea93mMSEX1a6RTjd2CVhWdN4pjLg8XaMqQr+IlpJmf87Kma9Rf4XhAQRuA/WlAwD27O9LBwAdjuMV29XGQKsPaT8+h2OOX9/B/SEG7v7rISqlHP7cIdh/xKTAwQk5f9mWzihi70HE+cudJCXOswy44NudhoLeiiLZJcxQllZEKOdAQBw98w5E5JsSZ+LQgq5l0E4e4KlK2dVLekFnIvtSPEBK3iZPjPtMLeqvvFYMqxxw95Mj16XxDwh3G8chk5UHcbHgJz2lye/hxLVt+a4q2PyidruCcUKuYv0qroLnDrxk65CDdBp9NSL9/vO3CC/+IYj4YRGWDYPkovwK8jc3xIrTvshUGiz/EPiYPpzVOsOVYDIG2r3jElgTRyW+/8wRiJ2Dj21jZbGmWLG5aNh+eR8HjIKDD8zNzvm1O2kjuyrru6rJ1fSRvkWYSCd6qOsp790XIQYQmBf5C7ASpHwotU3eE3KwPIg/nRIwfRNHMz8k2X5LJzqxk4LOiciTnGdvMKVEPYgqdIQFAGN/aDbqLaLf+xC0PWRzIdpjZM1854ipRHPjMyr2Z3NQpB6ld10yTuV4zPXzStbsj7YmOYYvdE3K34ObDq2uZp4UQfpsh21NcN/D/Xt03i9UHkg+xAPah8QemAI6inZuF5ogNPT4F5pn/opI4/lqpBe7pxyofBeAlyLwJVpfHT6WeTzRDiCyZOMwcscICvMhBJEyj3ijcnF3F/7vkaaIou4fgs5KrtABvSVtKeq/tpIxSTWGD6CJiWOz06tcFu1t3xefK6lEI9v3R3BlPoV0vO7YQ2zBrr+T7wCv6xkrYPcvlXwRW9zH1c6mmr6j4nUEsyCJytK70k2T4FpEF0hBl0VtV0MLkKEK4XgPERgItzW27Zgcij5t6CDpn5V5LcV5MqJCgvYyJcv9EHQLxrfMnLmdy1rgDjFQCqZtGbOPfQgbLeAqocIfNQdWVLdwF/gOIx1tZ/Q8MGhQirr4knhlMhiAtT+dQN+mIUdTI9dewYj3tCttB98+dHrFHgUHcUkfXQkggiFVNXZLR6Xa6IkRcXWHq9ZUjkQ0ZTMNds8xd13nDaGAtTQCwIqMLsgNbClRhp0A+AixYWrxW0CJYZG9QqXXfpUsSx9r+QLENKCnCYf3h6S38Kl9eUm1Vo8G9bRznn5gVOD4QWAUXag3E/GGfAj7oaKIhn1KmSlZadEvQ0EWqoCRDQ1rHz6EWTEnc1nE1pDtY6teZQXip2RfttzxklyXuTTzvhG2LOLxM8SqaBedhpWL180qT/TzaGnQaqlOdfhJEhPYii4QEcwOwrx404XswLe4/58OIKRFq9aB+cLeIJX8JEZrGxQS7qWfr9ljdQFynYjGaDRVEt/VorFEV5IkDmCxj3I7H0ZMwg8OlD3pa2LVT9FbKApxh4eN5K8nVrafz6hh1ruErDj4Srdn7CeC85hanmc9ATOTdjVzZdj7lVqLTpNHzIEgojIxcf8wG9f66VvXsT1mzxy+6PzYxqQFysAPYa1uUbVMkS+i9wMGKbomvpBsZFffhEhyiF6EnZr0YIfYWvTgY1Cp3Mh+DMOqzzN4O2tpbVwlxRcQMEx8ctv0F6XbaPqSWPhB11yiOBHrERUMArRmjWwKldBRthkeXG005KhOdFh3WI66cFbJM1FYr/KnuCTsA8In6+T3rgKZnJOuwZSVPaf25HUBcqLTyhhZOgzq833tlYa9kwzsSw9cAxYWkPNA7Ce+3zVVvQBISdRULcQJbRryxADoUe9t9gtR51JcwhZxfE8+cyJHpRXsGqqeEPoxtliWA90kyYxM6q/1IAOWq3neEsmc7SKijeuVcQ7yaXaWgLUoByE9B5MtZRfVg2AQyPsj9Qzj1izW0SuJWh5HHBhpd/yaXNbC7PODUi2T76E3xcgz4bSQQnvRsYMjBVp8Rt5QPrWXTU3f2ewerWxtLm4OyoqfAXN0JAsb2ZMu3IlECeULOoBbeW+KtjaS2U0IqVcTc2qGcSDep5Hc6D/YnTjtsWziFQH+nHKBRGzPuXhSzvTrgU2tIC8T6bMMRQszfLiTZmLzHI+hqc1OtvHAhoCQmmW26t0pktByNMe1oQRCW5taXg0AbABUOMqWDl9fQNn93bNIdK28/iGKKc9ef536Pj1pCCCVZ2QyGJkqp0Hv67tVatR2NA4tPBy3dC1nYmBTVw7Ltn3HeKNszfhW6LBE4sLVMIYAEr6K5VRkJz7KVrrLfDrC0RR7F4hbDQdK+26lWnxVW/hzCgzV8Whl/6dvjTJ6TY9AGGo7bsAsV8oXpIuKIIUKeWDlJzXANz4QJlXK3lKnGhSVQtL5L7iLjp48j+nOPgRUPI63uSnlBJUrjrgFi145Ke1hhDQrVU3IzdYJh4+zUnI+wif80RakTI2m7wNnCXCehWzsAm6Rb8mqNJv/CxfUpdGk1oMfAjoJCozv29Th6hPGr/QTmvVWjAnMYSi5Ar0fTRWWjARffaadQclO38+yEeHLkbw2xUQT9s3h1N6rP2uR+GKYD6xTBPOnFeBg4V6rbcyOHCp24gqekMctpGeQgpMx2pNn9nUuZHNGmQ1iKQgL1aJx8VATOQJkWpHlSvRS8SXPRIjMbg+bUosf61obPazj3tXRBXWQJZbhHI4wL7I0av89cNVIbYtUT1RGHMZ6B65lcEihKZly6H6Vyde1ywr75LRQ/xWcMDhujh9Pzrq3NX++NTZD94ZFCaUcmERqpGZR+nOzF++X6yntQ/qiF+fyAoD9YxAfkouixpG8fd2UNLFlWdRi306ppm1Kfje8zlUxJLx/H0bVjh04XF7E9sPubT5C03xIGqG3e+Ew+4ll11dFN/nY7Lv5HkAgEYEACB2PcaLSyiKKKY4H67PmDrxfyKeENDOMjFwiryPbvVeeLItYN0ckjMaoaiqxhMTLjoHz1Kz5Pqg8cmYhionZw6nUhZEj/aXnqqw38rucDmn5ohnRH23gTUSpe6btKDJ01vW7MczEQ2MdXA3VXpYmjgjrPGMr2mx2jlq52fkhDbt3ODm7clAxKKpJ9bcEeMfVuO5dLZEc2aJI2LoGSXUMGwxkAqQg+0apckKZeYmO80QyIta0mInj6Tt+XJhceswgetp2D+JlcczVCWx/kAwe9uT6LbsDmeSz+2wC2zFCMxSbN1HbwZnGOd2K8cmzvmsDBS6+vY4xhIHOLJhwrzwGAlE0XSs5WH6iXoCCJqken8ZMhZrAjDAqdM4rkKrFgYVs5/KmZ1CdG53LUARv/bD55p6od2nPrw0xXcg0vMTA+uGeXaFyEZT7WlatPaiOSfmmlJNcbQyzQpH0EywYI64iEt0HguH6qJ4QXOiJ4Ha0/q8QgRM/ypdcXYEYjJZ1HncaivYDBmxF1vq35EH9CBfowBnYTQVMXNt2uOq3mUnCLr2sRltmZw+xdTKplkX7HJFbKm3pqnc0OAd25rw4NLO77ZRPhL1sG0C6ALQYGT1HIoZtdPgPMH7mRg7lkudIEw0ip5daKolFs5a9li4WDAKRqA1aAGdhSd417h1yHVADU48pNvhmzX/daHkbGep1FPbkm1Tj0NYyAgv7SBr+w6Up03KHD1GXgGdwUElP7GtO8I2wCx5hGN0SdFdsClFyukr2aZPdYRjG7MgRysHVkyA4Um1K+yo6vZ7m5nuKBBsayrnE5macIesY5Z3b3WdJvLMhnsT+0iP8bUYVHUEEHCK8BeYinrJJbcsQGvAEQwRcuivDzKuIjuyAiyBxdh5oIeIc2iAgaG1yOSvgDspdmcIj2416WMPR9PnMQjTxXJXLQu/lI+aB0qdIcx/EFYbHtHMR0T0V36s8B+dVeioqGL+UQFoEeqJojYmo0+2hNvlEJPLFGSxvWgxLDxVm9wZAoRw2iBWD06jmPgAQjWZirzICkNGrQ8vfLo4ApC477A8lP+q43U2FIXsoz8W/uqbuDnUunhsQe3jig72S96qFPNtqIv2JFpguIkyk92tSmhzYCEO7enAPlXoCTdKGK1qoq7jc7uiQILOMatejFUAMFdG2t4LpJ3HIwrXSBo5H7Sbz9ZbMhpsU19qT65CzeiJ3tgiLD0YtVOSsJLa9aiD8ErBdl7jo6kbBSIWQayFLFBfjumkKOQPcFQ8smYW2Mg6mi1y1vhUabkx4Ye2mUxsAvpHgM+Lik2/qOI6Iz2OSy2WSmesCT0wSt85SKTrCQI47Dj7swV7Jj3AEBic0cmVkOV2kyZBgG1zGh+6nLkifivuKtnvySrTi+wqKbc1YpsrXtpThJJ8VynAyTyaCLFYlI8LdyboBA+VavG1DPeJfnL6BS82m9cQfksqeUXud0N0hYkMlvT8Ct9BdkbaxkYCD7wqiWpD7rX6dgK22p+lqpcoJher1hjuSxpZiqNLVti2a0uh8Oj1LRwZ6FrlKK0Pah3Ubn5veqHHIBBJTyCjhoBJqFFkIU6racbCsUwx+X0FzQHSDVO9YftrprrmQ7Dd1MoQFisc01BGWKbM9mUkzlwNzSUuzSioudu8uNqIs6Wt70OQiDSh2+QXEeb4TYi3CIBzLwazNRk2KO1ONy+3DrdoiTcbCEkZjZaeKNgTu90qnwedO1D1ht6mTmrzJG9H0gmBlPb0QQO9cSBES/v0fsdHlynEe7JZpOXptXJdP/04ibCEjTzioBwcaRxa2JI1qngdIqXBwDwTcugQpCPMsbmZbZRi9OqhvoDe9tM+7Z+U2TJqhA2edaPPsSlejEVGO7LzMRx/QV6lTHkNqo4I8V0+t6y586fVQPEZmpSwZdTO0qls39BnRtLBJxvRVp4zM3VXWs0tFCxU3t3zQhyp9Tw8hRR4N7YmsPNte9MOsqYZaQ2GkJyGiY7l69kgKaUNgTNITAUehQ05JQ0BzC+bu2bzxulpYye6mbe3G8Z0jzeKhA8K+ANMH0ioUDSGggMu0s/IRcI48qBlduEjJ6z0vGLOboVOii3Kq7HniC3AKTOOaJcLC2Bv5aUjIPqHFOgBVFEujT+xRDQZsiapFowlb7INtN6ar3BPe9IV99VANgTv4L0cvr+WlcpxXCCm1KDNhj4kzY+D2u6nlZVywRBOik7QjeM9oRkMqmB2xFjabupJzOkkwJ+5WpnqZupStGLjaIoumyvHL+u3YI0/wE/LFep43aUZd/d0p07UO7S98/70mDsXaFzTAKzwpuPQs1kzVa5eVevE9PaXZ6z/BLYIHQs3s5I07r+jinahnMK7VPctDdAi+B0DNV1dQIuxeK1MuntkBAguByzIa09eA06h3Bd5HK7/MuSnXnopcWm52pmQPKp+zE+ZxvndtGIpOyIdQImEVYB5hQqbtQCvMGbk1V8SiK3mlQdPyBovyDVnpw8RlPGUOcI2veiknLgeYXaH1S7YUmLhljjEO5oye+L3J25Lh5tnKes2RhZL1uIWDit9SV40ro2WLKlR8TUh+Dz4IokrSTpE//zCUJwivY/EqjBkzUlOnJ7HYvChoEE7st6P2GBpMC4uDanh23VnabT6lFRgx12y0QKjYxMXrnJCThu6VrceSrnP+USsEQTXft62G5E/HnJBdazZbPbk8pev7u5m6C48H3/GNxN4beacAAdCIV6NtGQrrKO4XnjVfepzvEPIdK/AOfYzeKi1fCLL0AdVV0NvSsiRjbZOjGCChRzVxYtlWAo2QXsZCui9/ZncLb+tW8pl2RX0LBuxGCxA04QK8e01Uu6O7E3e4+zIg8a/h9D23BanCtD/nB1JbI4yipwT0N7OjX+uQb9OWGjOfDd2uPI9X4LdBITaEoSLyXKYb/FuspqinUDZJpabTYUMjyVnbqkT6+fLQMI3JjM7oTa1kfkRhFM4zw0z4DzDKp68KfF/Cir3rGw7ooBnaCY+CWITZVzKSNEU6rXlsYvYkBPAqCiU/dsj9LRmbw9lTEx/rxVcbAxmq9U6J/K6svM4dSAHOJJiK5i7dns4jKoe7w2PtkdjIeXlk+6FjuqwnYergFsE7wy6lJFA2f7aBPmEiP17dTh5sk/7eh+ph9RHAgTAHvJ2mlMe18KG+sBHSyjynAmt47R2+xtHrOCM8lui/pQ2SIT5QZ+vLKqUNmJsttKqLexCgrvPEjgk3FfSyONt6fP7PetaBNUiBSK9CpGQ9cTpadjcfcTllGtqjTaWh9qlN/TLjzb4IupKvhI8CO8wG0Vy4O/r4lwvjMleOXG4I+AqL7VPQCOrwyIe5d+HJjgMN2U9E2WmspxMNYqDAIun9eEQESPPrcyEsTn8PfNdaoDGNPCEfHLsFe5yRH+E4EoZutDhTBUsUqomJoTQLY1Zt8YBw4XqeEgiKR8iA8RFu8bI7NlRsD92+5UoXj6dfixYDAwWU+z7H0ux6ofPgaikZufY97oVdaM9g34Ec6o/QZiWP9hga+jyUplATdmJzu/gc8kc1QKUT2+Kxe6dAMyUu6G8Bn6P7BjCftTKMflKmpqQ4Lsk9xCCbDpQTSw4+TeJQLnCEka+7oOG/mRj60MpuBrfd/eh7zAif7F0Sd98wV9DllbWsQgcqLucOODrVObv4TqxS++E4Rtrt6drD3eTNbwPYHbxnCUzVaLU645tL28GcwACK9LCSZ+wu2I01DGNreZKX9NjR1LgP4AmiqQOs91kLFPPbYkqzQ5nDNCRxznastnuatg42S7z+xN0mphT2zN7lxoiyygVF2RWNGBeufzlMXkNCfRs8CanZb+Z1LIVDImyqfYRUHUPW+Gb3DGOOGB7ZoGyTuPTDh/qgDoxzGpZ6Qug4hh9AtGdXf4zve1eDhfIhWp2VGt+PeQJfWbD2ZgeY+pSYb4llvig4OrFx+lvKCY4tKllJNZLQHYv+K2u7kHkpEEvGP1Q1OhmdDX5w+QdgeKokIPFbgJh5Btz6Qg2VP9FydZG5UrOYrKnHB7+v0s8OQ7mouARsBo8rz1rDlrZaGNbKTXAH9ZYUlfl+QqF1Xt29K+evSzMhu4cEMkF/7qmjsMJvAezCmZZr5XDzeTVxiKDZGcUzTDW9tlBVYYlJyIeo9ZGErFMjWOBywaetd0aeEyFJ6BRoUG12hrqpriGZcECC3mXfTQWUtDC0r+00js9sP7WrZFxGWafdTYi7zFWHVOsJLei4bueH7UjO9b0lGH/ECYXaWKkpUeJ6wRGsuykmvBZfnH/JaFgmHuTOkIP6RLzva5GNvLblYpS/vnvRowPV5VAdZgaaaGumLrOrCGPnJwtYSV7pCf3v4PQ4QVNH120B/Mxs5Ar05KevJGjDuPWUHX6+d63HDqXaTxh1XXf4BlTjE2dhzhyk9iAE+TWuu/IdNrKQd+kB28zwIBIllT1MjGFVhwKeCdGpevsXThLNprWcOgqPDtrzgVptds0MT9eqRRQ7pasVOLH459Tp+WI8yu7a7Keegvg3GyWNBgx9eraM6HQlTAP0S9R3aMx5aHYtvE1y61aeTZh+FhPJsLVvzH7KcfYwsLt9PpK9XSZZvXFREfuqEQo2mwn5MhR8f4YJgxzQtpaPLtpxQ0/dwVgHGmw9EQHxLW7A/niBgEptJ5bCc0v1XADS1e67O+xHC9qnoUqyZ9yYVzj2RS3bD62Z32ZguaR9FYGkf3pUgiPAacnpuSFqZCoP9I8O7Q/mN09iKKxcS4d/4n2YG7Lq/kVQIZwEu/C2nXH6UyafRc99QMdLtdh2YkaaVz1a4eX3qLkWCzXZ+IDA+vHTu+hXi/K8L1+mtv7MUIje/KtVsiyere2Urd4WOXtoZiZr79549gAcPG/rgiOdyp8K4RD+XrmiA1BOTN1tn7sfQgCIG9jSTOwI2QoYRH7Qm4k4E0O78BRQd7me+AxGab1Uzyae4cEhN2AYnDJQv6gWAPuTSPCDPFn/mG+570Iruvww3dgwEK3+JrSmD5AIUbtliih0qLwWdC5qIqhNQ38v0xMLwyEAFf5wZH6obZ7wModXcurIbjkqMtGTcSwh8DzMdODEpfBdUyCdTzmfcRXPlFBvk4n3Bmrr/+WGBYVAgiTxfvQZ68t0ABkRNHPr6/Z048JLWzQjOzs6ZPy7G1aybyac2EEHOOjdtMqhPJKntgy72wGd2EytvZOsLX/4QFIm3AeAK16NHRdDttXyE4vo2u8NfSO+MI47FQjEMIttZksEQFonLHXf6AiQXpgyE9743fFIz8yXuk3Ec3yFAVH/49kEVAFkjMp9fZYwF/91iF+UUw9plSJO2h/N9GfvG9/JDqGYn2BYmwrnLsnSgpARwYvH/YQs6OFWXTdjYUxbJyRfpZuUJIXUDxMmG0gCiXS+ByDtaKf00MrltWFbFCNR20Oq20TNfAUq0pz9GxCvk+d+nrnyrQdWQVfjoO4gm8eOe09GoF2gZmPHEf1lWH/SpgFgWJNQ+hvxwxP6+M4TlZw1U/FVR6fo2qROqAmIBeuvChsThWPeJ/U1EN42zvO8D4T3xk34pcFPmZIfg9QH75ivRA5/H9xGUNMc5Dd06v8cMseFSqYe0g0E8NeUcW4/+CInwUTBEzyqJzH8lzM2CB2t0tmFOU9wFEy8z3evR3uC5sUUamKZO+RVD3sOx6S8MKQZd/Jw7By8FzCQaJpoEe+tazvxrQPsHRwjiW3yPgjdup4dKSbsfWy0Ou6JbGLEEJ13Db426dRvguCszyL0zTD+8mkdwFUY1EF2QwYiYf29hB9wyMI+f0bzL5T3I0Rkpg6NazflK17TZyzCjle0qnJdTZyXvWvzkkZNh+XxTKuoPy3txMpcwr+xXke6GmVnCo+F6nDD2q3rAPPiJwxsTZQI7JrFng1bZmFrLc/DExB0DWmiT/keCfzP5CJdT11rwAiPUIkDW7o0iAT7jiqs43sU5tNfiUt8IC2YxNQM3+lMSEldvU8dS3b/kwd0mDW2WS77wlNhz/uy83v43hrr+hmuyOiAdOhZQwaq7FU9T9yLAQTpG3kLY3q2Wx+fHvjy6ITNvpT/mhLj6NrZ6qah4Yq0fiTBRV1V1qrW4g+tayNfLJIxLhjoq7YTI5zjBB6LXa5TFdGhtFHTpN3LLtx797IIbbUrYH/AGYpO5/sgb/qqHOIFdwfFw5U8uENXa6dVruC9oL5KF2pK92jXE2P0GX1G0sH1y7E67rwu1mOzNY+vGRJORwteXhorf1ZfCNKVOQino30GCTnq8V3qG4G0fLQXJp84BP31RpYxl1815Div4UaWfy3ET9RYkLQWHzcLFjq0RalkWdMWXtiWOUTYHTZXDOslJNnr0fwLJsgLNaXn2tKXh6ayUwvs+o78xGTX24mN6oSxg8Ecp+RU21znhKncscL4PqQwwZnZUhMJX+57wTLBylbho2t4E4YVgNoiIZqeOF5tKZKzGHU+oUr78NZAkKGZXjbyQ90hOSGgQI1shmW05B3JhLQpcM+JTJsU6omOIEyIiEGj/vIonDY6iTEEYt0Bm6j/DuXErG5Z5UIyRW+lTRpOSvQ/3wcJrkq3IC75Ee4QSNGH96PU23eVYuCG93x2MTJCCfG8Yuqz/XM+MxI5YeX4rKBoaHR4aGJ0F/o4seGD0XoP2TCybW+S3QRuQ0/Ytb5vuBDSiNwT2odkvSzkdemCQPNVmUQI34+q5vAqOCiFcB17Ge7EA/LdVcs/IwxylyJjFs36SOtYHC3Dexs0OZqWSPNVy04qfGLnXV2hBnTiTnzNXRdieS0jP/dn4wpeJi78D0tOZNjBP2zdFPKYlgbXEYNMWSE9RkLAuL8P0/TKpdNK5IomDomHIC0seRPLiUEnrRW9f2kE8zkgxcFd3488wR6C4E2zCSnVXo4TV+fknMUpLwFgQ+Rq4CbgZBTTn+XQ+TFLiSimvJphQmfiRve1dLIuWga0QVPO2LAErhMixBmYNiZudmt8CyZBwJePKXMBbDGlz7/T6Cw2TnXANBwHDQLc0tCGWLLsuDJsNzY+0kOdEPGtjsIGIYFcPtXdJQPauh6hDANTpTO+RK+u44HQ7FgrxIiDWV2zD2jvfnQWMYQFOXC0mtJHLToxN8WUd94FUP7Kg+/G9K91dvaEhd2ORTNlF5R/IMnvauzgLOOejw0akRamnrDxPb83OR6qtN4mUIuupPFEj9PS78fNGdp0lu7Je8WYGhpCu2u3bHzvgDHXnyB/e1xVH9n26nxKmXsq0LbhnEt7lmTrnPAqwaPpiORwW5iBMk+mmhIFKCPpeD+FNT3VqCY2LEbfEWM0GTbTDmUK5BCI+qu/1ji3oAGxpW/ilRs1pQ9oUVAh+vQJGL/1lIF+5Qw8Qptc0X3WTNq8p7wfA2rRO4Ja9hs7nFxG8MtEsBQxK0tLzkwIdgeywwdnBxAQ2tepABk+0/U7KTZb5+teFU+23M/+8+vf/vmfX6M6GjYi/QHRno9HdVGKloj9Lvc1BOmosJuccRlTONhls3eRx27wLxj8S1A66Kw79BEZhvz+n7/98/f/BJQHL1tywI4HDD4Jaw227jp0Q37HkN9HNYGOnHU8arkIvdm7THdwkW7cJ4z71B+gtk7k4gACXG9SJOOCLeKqMg5SHGww7iPGDR1AfaHx7V6vo69sB52GhuUZUTjNodCT41xoccH7sJ4c0/bVeURNf3goulFdeszHIG80y0c60Fk39AOGhuX/XuLAaW6ZE7px/8a4fye8tVDFhRqP6TkwSk8Ogt5vgMtKDwuQfW7tpt/XsiixKF540AADeEV9xIOCwnA3KRnW5VE8VwuSs021HY+KmRC6KoRg3G8YN6SwHtgESzegsFo4yZyM6jGa/sqhv6HN9HjY0DOLBKAaXcGOk2/8hqRL7egi/jCTL+wiKK0D6D3tbuh7DA2imh3TrbvE42EJCwWxhqbyZk8ysvNmfNDtwvEPlNGXtAP7Fkj2wPQBGYAn3xvpqUcW9HgV042G1Pr914A8kKaWA2IKgwZks8MaZs+E/fri624k5NrvvwziG4hsPfvq01zJkM4yd+4Na/viNYlHgUicPicgy8Y32k3fN0H8kAzrornGpQQ6IJ88yPcFuVVkoRYGdSX7aY1bOrEo17NQnnzWFnbyGyIMobwabMEFqwnEYevSRvc+/gQkM8vDYPXID7ty7GcPkNFrYcVugtzowh5yaVaDlMFm4zyqzCdh5TMRHciFekUxAeyuavIjIHgxv7PG1YHLQ1wNGvDzTTU9ubSiXF4M33XvCmJkN30YUesGODmD52fqrfK41fStQUQXfAivvu+EPHvAdFxgx6GTJmZ/BxcRZBY79JP1OXN5Zj4JyNIFz3oxMatRs5l009N895D7ld87BJdgcyK14JnlJ97ODpeztu+pMGrRYfwRNDPP8LOqyddONS+S7+AjFarjxX93ZoFurg+Td/B/th5WikzMH0bc33nXub4gxu+cOX3iPurpz/6pwRU63yPXNCXn/s//BZtVuT0wQgEA</script>
 <script>
 (()=>{"use strict";
-// =====================================================================
-//  НАСТРОЙКИ (при необходимости правьте только этот блок)
-// =====================================================================
-const SUPABASE_URL="https://cjwpxtxwlxtontpngjjy.supabase.co";   // та же база, что у сайта статистики
-const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqd3B4dHh3bHh0b250cG5namp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5ODEyNDMsImV4cCI6MjEwNzU1NzI0M30.MU4k9UcxD0W7VlBLyCCCtI1SGOKF_dUq6NDKWUVhqEU";
+// ====== НАСТРОЙКИ SUPABASE (вставьте сюда свои значения) ======
+const SUPABASE_URL="https://khxpiozxjlezgkkmlctn.supabase.co";
+const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtoeHBpb3p4amxlemdra21sY3RuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5NjM5MjgsImV4cCI6MjEwNzUzOTkyOH0.w6JeTjcyLNAaGgziZC6rnuUivwwvvAow8uuhdEdqxno";
+// ==============================================================
+const SKEY="piala-cup-session-v2";
+const ADMIN_HASH="f271cc4e62d0369a48fd5130c0bbd931c56e12a346867839755b92db40b301ed";
 const LOGO="data:image/webp;base64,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";
-const PRIZES=[                           // блок «Призы» на вкладке «Правила»
-  {place:"ПОБЕДИТЕЛЬ КОНКУРСА",text:"Призы от спонсоров турнира"}
-];
-const APP_LINK="";                       // ссылка на это приложение, например https://t.me/ваш_бот/predict — включает кнопку «Пригласить друзей»
-// =====================================================================
-
-// ---------- Telegram ----------
-const tgw=window.Telegram&&window.Telegram.WebApp;
-const TG=tgw&&(tgw.initData||(tgw.platform&&tgw.platform!=="unknown"))?tgw:null;
-const INIT=TG?String(TG.initData||""):"";
-const tgOk=v=>{try{return !!TG&&TG.isVersionAtLeast(v)}catch{return false}};
-const tgTry=fn=>{try{return fn()}catch{}};
-function haptic(kind){if(!tgOk("6.1")||!TG.HapticFeedback)return;tgTry(()=>{const h=TG.HapticFeedback;if(kind==="select")h.selectionChanged();else if(kind==="tap")h.impactOccurred("light");else h.notificationOccurred(kind)})}
-if(TG){
-  tgTry(()=>TG.ready());tgTry(()=>TG.expand());
-  if(tgOk("7.7"))tgTry(()=>TG.disableVerticalSwipes());
-  if(tgOk("6.1")){tgTry(()=>TG.setHeaderColor("#14090A"));tgTry(()=>TG.setBackgroundColor("#14090A"))}
-  if(tgOk("7.10"))tgTry(()=>TG.setBottomBarColor("#14090A"));
+const ROUNDS=18,PEOPLE=24,TOTAL=ROUNDS*PEOPLE;
+const RULES=[{low:3,mid:3,cap:82,free:1},{low:2,mid:3,cap:83,free:2},{low:1,mid:3,cap:84,free:2},{low:0,mid:3,cap:85,free:3},{low:0,mid:1,cap:86,free:3},{low:0,mid:0,cap:99,free:18}];
+const spectator=new URLSearchParams(location.search).get("view")==="live";
+let pool=[],cards=[],state,session={role:null,id:0},tab="live",roster=1,query="",minRating="",maxRating="",positionFilter="",notice="",issuedCodes=[];
+const root=document.getElementById("app");
+const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[ch]);
+const defaultState=()=>({participants:[],picks:[],extras:[],overrides:{},status:"setup"});
+let ready=false,online=false,configError=false,loadError="",lastJson="",lastVersion=-1,pendingRender=false,polling=false;
+const arr=x=>Array.isArray(x)?x.filter(v=>v!=null):Object.values(x||{});
+function normalize(v){v=v||{};return {participants:arr(v.participants),picks:arr(v.picks),extras:arr(v.extras),overrides:(v.overrides&&typeof v.overrides==="object")?v.overrides:{},status:v.status||"setup"}}
+function clean(v){return JSON.parse(JSON.stringify(v))}
+async function sb(path,opts={}){const headers={apikey:SUPABASE_KEY,"Content-Type":"application/json",...(opts.headers||{})};if(SUPABASE_KEY.startsWith("eyJ"))headers.Authorization="Bearer "+SUPABASE_KEY;let res;try{res=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+path,{cache:"no-store",...opts,headers})}catch{throw Error("Нет связи с сервером")}if(!res.ok){let t="";try{t=(await res.json()).message||""}catch{}throw Error(res.status===401||res.status===403?"нет доступа к базе (проверьте ключ и SQL-настройки)":res.status===404?"таблица draft_state не найдена (запустите SQL из инструкции)":"ошибка сервера "+res.status+(t?": "+t:""))}return res.json()}
+async function commit(mutator){for(let attempt=0;attempt<6;attempt++){const rows=await sb("draft_state?id=eq.1&select=version,data");if(!rows.length)throw Error("Строка драфта не найдена в базе (запустите SQL из инструкции)");const cur=rows[0],s=normalize(cur.data);mutator(s);const out=await sb("draft_state?id=eq.1&version=eq."+cur.version,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({data:clean(s),version:cur.version+1})});if(out.length){applyRemote(out[0]);return}}throw Error("Не удалось записать: слишком много одновременных изменений. Повторите.")}
+function save(){return commit(s=>{Object.assign(s,clean(state))})}
+function saveSession(hash){try{localStorage.setItem(SKEY,hash)}catch{}}
+function clearSession(){try{localStorage.removeItem(SKEY)}catch{}}
+function resolveStoredSession(){if(session.role)return;let h=null;try{h=localStorage.getItem(SKEY)}catch{}if(!h)return;if(h===ADMIN_HASH){session={role:"admin",id:0,hash:h};tab="admin"}else{const p=state.participants.find(p=>p.codeHash===h);if(p){session={role:"participant",id:p.id,hash:h};tab="live"}}}
+function bannerHtml(){let t="";if(configError)t="База данных не настроена: впишите настройки Supabase в начале кода.";else if(loadError)t="Ошибка базы данных: "+loadError;else if(!ready)t="Подключаемся к общей базе…";else if(!online)t="Нет связи с сервером. Пока связи нет, выборы не сохраняются.";return t?`<div class="offline-banner">${esc(t)}</div>`:""}
+function isTyping(){const a=document.activeElement;return !!a&&root.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)}
+function refresh(){if(isTyping()){pendingRender=true;results();return}pendingRender=false;const x=scrollX,y=scrollY;render();scrollTo(x,y)}
+function applyRemote(row){lastVersion=row.version;const next=normalize(row.data),json=JSON.stringify(next),first=!ready,wasOffline=!online;ready=true;online=true;loadError="";if(!first&&json===lastJson){if(wasOffline)refresh();return}lastJson=json;state=next;updateCards();if(session.role==="participant"&&person(session.id)?.codeHash!==session.hash){session={role:null,id:0};clearSession();notice="Ваш код больше не действителен. Войдите заново."}resolveStoredSession();refresh()}
+async function poll(){if(polling)return;polling=true;try{const v=await sb("draft_state?id=eq.1&select=version");if(!v.length)throw Error("строка драфта не найдена (запустите SQL из инструкции)");if(!ready||v[0].version!==lastVersion){const r=await sb("draft_state?id=eq.1&select=version,data");applyRemote(r[0])}else if(!online){online=true;refresh()}}catch(e){if(!ready){if(loadError!==e.message){loadError=e.message;render()}}else if(online){online=false;refresh()}}finally{polling=false}}
+function loop(){poll().finally(()=>setTimeout(loop,document.hidden?4000:1200))}
+function startSync(){if(!/^https:\/\//.test(SUPABASE_URL)||!SUPABASE_KEY||SUPABASE_KEY.includes("ВСТАВЬТЕ")){configError=true;render();return}loop()}
+function updateCards(){cards=pool.map(c=>state.overrides?.[c.id]?{...c,...state.overrides[c.id]}:c).concat(state.extras||[])}
+function tier(rank){return Math.min(6,Math.max(1,Math.ceil(rank/4)))}
+function rule(rank){return RULES[tier(rank)-1]}
+function draftOrder(s=state){return [...(s.participants||[])].sort((a,b)=>b.rank-a.rank).map(p=>p.id)}
+function nextId(count,s=state){const round=Math.floor(count/PEOPLE),slot=count%PEOPLE,k=round%2===0?slot:PEOPLE-1-slot;return draftOrder(s)[k]??k+1}
+function person(id){return state.participants.find(p=>p.id===id)}
+function card(id){return cards[id-1]}
+function pickDetails(p){const c=card(p.cardId);return {...p,...c,participantName:person(p.pid)?.name||`Участник ${p.pid}`}}
+function owned(id){return state.picks.filter(p=>p.pid===id).map(p=>pickDetails(p))}
+function quota(rank,selected){const r=rule(rank),low=selected.filter(c=>c.rating>=72&&c.rating<=74).length,mid=selected.filter(c=>c.rating>=75&&c.rating<=78).length,high=selected.filter(c=>c.rating>r.cap).length;return {...r,low,mid,high,regular:selected.length-Math.min(low,r.low)-Math.min(mid,r.mid)-high,regularBase:Math.max(0,ROUNDS-r.low-r.mid-r.free),remaining:ROUNDS-selected.length}}
+function canTake(rank,previous,c){if(c.rating<72||c.rating>99)return "Доступны рейтинги 72–99";if(previous.length>=ROUNDS)return "Состав уже заполнен";const r=rule(rank),q=quota(rank,[...previous,c]);if(q.high>r.free)return `Лимит карточек выше ${r.cap}: ${r.free}`;if(Math.max(0,r.low-q.low)+Math.max(0,r.mid-q.mid)>q.remaining)return "Оставьте пики для обязательных диапазонов";return null}
+function currentTurn(){return state.picks.length<TOTAL?nextId(state.picks.length):null}
+function isMyTurn(){return session.role==="participant"&&session.id===currentTurn()&&state.status==="live"}
+function statusText(){return state.status==="live"?"ДРАФТ В ЭФИРЕ":state.status==="paused"?"ПАУЗА":"ПОДГОТОВКА"}
+function warn(message){notice=message;render();scrollTo({top:0,behavior:"smooth"})}
+async function sha(value){const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));return [...new Uint8Array(bytes)].map(v=>v.toString(16).padStart(2,"0")).join("")}
+function randomCode(){const bytes=crypto.getRandomValues(new Uint8Array(12));return [...bytes].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase()}
+function navButton(name,label,icon){return `<button type="button" class="nav ${tab===name?"active":""}" data-action="tab" data-tab="${name}">${icon} ${label}</button>`}
+function navigation(mobile=false){const controls=[navButton("live",mobile?"Эфир":"Прямой эфир","◉")];if(session.role==="participant")controls.push(navButton("mine","Мой состав","♙"));controls.push(navButton("board",mobile?"Доска":"Доска драфта","▦"),navButton("rosters","Составы","♟"),navButton("admin","Управление","⚙"));return controls.join("")}
+function quotaMarkup(rank,chosen){if(tier(rank)===6)return `<div class="unlimited-rule"><strong>${chosen.length}/18</strong>Без ограничений по рейтингу 72–99</div>`;const q=quota(rank,chosen);return `<div class="quota-mini"><div><span>МИНИМУМ · 72–74</span><strong>${q.low}<small> / ${rule(rank).low}</small></strong></div><div><span>МИНИМУМ · 75–78</span><strong>${q.mid}<small> / ${rule(rank).mid}</small></strong></div><div><span>ОСТАЛЬНЫЕ · ДО ${q.cap}</span><strong>${q.regular}<small> / ${q.regularBase}</small></strong></div><div><span>МАКСИМУМ · ВЫШЕ ${q.cap}</span><strong>${q.high}<small> / ${q.free}</small></strong></div></div><span class="hint">Обязательные минимумы действуют на все 18 карточек. Свободный слот можно заполнить карточкой до потолка.</span>`}
+function loginForm(admin=false){return `<form class="login" data-form="${admin?"admin-login":"login"}"><input type="password" name="code" autocomplete="off" placeholder="${admin?"Код организатора":"Личный код"}" aria-label="${admin?"Код организатора":"Личный код"}" required><button type="submit">Войти →</button></form>`}
+function liveView(){const picks=state.picks.slice(-6).reverse().map(p=>pickDetails(p)),turn=currentTurn(),active=person(turn),round=Math.min(ROUNDS,Math.floor(state.picks.length/PEOPLE)+1),my=person(session.id),mine=my?owned(my.id):[],progress=Math.round(state.picks.length/TOTAL*100),next=state.picks.length<TOTAL-1?nextId(state.picks.length+1):null;
+return `<div class="eyebrow"><span class="live-dot"></span> ПРЯМОЙ ЭФИР — РАУНД ${round} ИЗ 18</div><div class="headline"><div><h1>Драфт игроков<span class="gold">.</span></h1><p>Каждый выбор меняет расклад. Следите за очередью и собирайте свой состав.</p></div><span class="pill">ЗМЕЙКА · 24 УЧАСТНИКА</span></div>
+<div class="hero"><div class="hero-left"><div class="hero-overline"><span class="pulse"></span> СЕЙЧАС ВЫБИРАЕТ <span class="hero-num">ПИК #${String(state.picks.length+1).padStart(3,"0")}</span></div><div class="hero-name">${turn?esc(active?.name||`Участник ${turn}`):"ДРАФТ ЗАВЕРШЁН"}</div><div class="hero-meta"><span class="tier">УРОВЕНЬ ${tier(active?.rank||1)}</span><span>Раунд ${round} / 18</span><span>•</span><span>Выбрано ${state.picks.length} / ${TOTAL}</span></div><div class="hero-bottom"><div class="progress"><i style="width:${progress}%"></i></div><span>${progress}%</span></div></div><div class="hero-right"><span>СЛЕДУЮЩИЙ ХОД</span><strong style="font-size:clamp(18px,2vw,26px);overflow-wrap:anywhere;line-height:1.2">${next?esc(person(next)?.name||`Участник ${next}`):"—"}</strong><small>${next&&person(next)?`ранг ${person(next).rank}`:""}</small></div></div>
+<div class="live-grid"><div class="panel"><div class="panel-title">✦ ПОСЛЕДНИЕ ВЫБОРЫ <span class="sub">обновляется в реальном времени</span></div><div class="pick-list">${picks.length?picks.map(p=>`<div class="pick-row"><span class="pick-index">#${String(p.number).padStart(3,"0")}</span><span class="pick-player"><strong>${esc(p.name)}</strong><small>${esc(p.version)} · ${esc(p.position)}</small></span><span class="rating">${p.rating}</span><span class="pick-person">${esc(p.participantName)}</span></div>`).join(""):`<div class="blank">Выборов пока нет. Первым выбирает слабейший участник — ранг 24.</div>`}</div></div>
+<div class="panel next-panel"><div class="panel-title">ВАШ ХОД</div>${my?`<div class="next-name">${esc(my.name)}</div><p>${state.picks.length===TOTAL?"Драфт завершён. Карточки доступны в «Мой состав».":isMyTurn()?"Вы на часах. Найдите карточку и подтвердите выбор.":state.status!=="live"?"Драфт на паузе или ещё не запущен.":`Ваших выборов: ${mine.length} из 18. Следите за очередью.`}</p>${quotaMarkup(my.rank,mine)}<button class="roster-link" data-action="tab" data-tab="mine">Мой состав · ${mine.length}/18 →</button>`:`<p>Войдите по личному коду, чтобы увидеть свои ограничения и выбирать карточки.</p>${spectator?"":loginForm()}</div>`}</div>
+${spectator?"":`<div class="panel choose"><div class="panel-title">ВЫБОР КАРТОЧКИ <span class="sub">${cards.length} в пуле · один футболист выбирается только один раз</span></div><div class="choose-row"><div class="search">⌕ <input id="card-search" type="search" autocomplete="off" placeholder="Поиск по игроку, версии или позиции…" value="${esc(query)}"></div><span class="${isMyTurn()?"ready":"not-ready"}">${isMyTurn()?"ВАШ ХОД":"ОЖИДАНИЕ ХОДА"}</span></div><div id="card-results"></div></div>`}
+${!spectator&&my?`<div class="panel live-roster"><div class="panel-title">МОИ ВЫБОРЫ · ${mine.length}/18 <button class="roster-link" data-action="tab" data-tab="mine">Открыть весь состав →</button></div>${mine.length?`<div class="live-roster-list">${mine.slice(-5).reverse().map(p=>`<div><span>#${String(p.number).padStart(3,"0")}</span><strong>${esc(p.name)}</strong><small>${esc(p.position)} · ${esc(p.version)}</small><b>${p.rating}</b></div>`).join("")}</div>`:`<div class="blank compact">Здесь появятся выбранные карточки.</div>`}</div>`:""}`}
+function setupFilters(){
+  const row=document.querySelector(".choose-row");
+  if(!row||document.getElementById("rating-min"))return;
+  const options=(selected)=>Array.from({length:28},(_,i)=>i+72).map(n=>'<option value="'+n+'"'+(selected===String(n)?' selected':'')+'>'+n+'</option>').join("");
+  const positions=["GK","CB","RB","LB","CDM","CM","CAM","RM","LM","RW","LW","ST"];
+  const posOptions=positions.map(p=>'<option value="'+p+'"'+(positionFilter===p?' selected':'')+'>'+p+'</option>').join("");
+  const markup='<div class="filter-row"><label>РЕЙТИНГ ОТ<select id="rating-min" aria-label="Рейтинг от"><option value="">Любой</option>'+options(minRating)+'</select></label><label>ДО<select id="rating-max" aria-label="Рейтинг до"><option value="">Любой</option>'+options(maxRating)+'</select></label><label>ПОЗИЦИЯ<select id="position-filter" aria-label="Позиция"><option value="">Все позиции</option>'+posOptions+'</select></label><button type="button" class="ghost small" data-action="clear-filters">Сбросить фильтры</button></div>';
+  row.insertAdjacentHTML("afterend",markup);
 }
-
-// ---------- утилиты ----------
-const $=id=>document.getElementById(id);
-const root=$("app");
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const OUT={h:"П1",d:"Х",a:"П2"};
-const ROUND_NAMES=["1/8 ФИНАЛА","1/4 ФИНАЛА","ПОЛУФИНАЛ","ФИНАЛ"];
-const GROUPS=["A","B","C","D","E","F"];
-// Тотал — диапазоны голов. v — код, который уходит в базу (101–105, чтобы не путать со старыми точными числами)
-const TOTALS=[{v:101,l:"0–3",min:0,max:3},{v:102,l:"4–6",min:4,max:6},{v:103,l:"7–9",min:7,max:9},{v:104,l:"10–12",min:10,max:12},{v:105,l:"13+",min:13,max:Infinity}];
-const tLabel=v=>{const r=TOTALS.find(x=>x.v===v);return r?r.l:String(v)};
-const MULT=2;
-
-const ERR={
-  closed:"Приём прогнозов на этот матч уже закрыт",
-  not_registered:"Сначала нажмите «Участвовать»",
-  no_match:"Матч не найден — обновите страницу",
-  bad_pick:"Не удалось сохранить прогноз",
-  expired:"Сессия Telegram устарела. Закройте приложение и откройте заново",
-  bad_hash:"Не удалось подтвердить аккаунт Telegram. Откройте приложение через бота",
-  bad_init_data:"Не удалось подтвердить аккаунт Telegram. Откройте приложение через бота",
-  bot_token_not_set:"Конкурс ещё не настроен организатором",
-  net:"Нет связи с сервером. Проверьте интернет"
-};
-class AppError extends Error{constructor(code){super(code);this.code=code}}
-async function rpc(fn,args){
-  let res;
-  try{res=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",cache:"no-store",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(args||{})})}
-  catch{throw new AppError("net")}
-  if(!res.ok){
-    let m="";try{m=(await res.json()).message||""}catch{}
-    if(res.status===404||/does not exist|Could not find the function/i.test(m))throw new AppError("not_installed");
-    throw new AppError(m||("http_"+res.status));
-  }
-  return res.json();
-}
-const errText=e=>ERR[e&&e.code]||(e&&e.code==="not_installed"?"База прогнозов не настроена":"Что-то пошло не так. Попробуйте ещё раз");
-
-// ---------- состояние ----------
-let sched=null,logos={},list=[],tmap=new Map(),tiemap=new Map();
-let ov={auth:INIT?"pending":"none",registered:false,me:null,picks:{},crowd:{},players:0,version:null};
-let board=null,tab="matches",filter="soon",offset=0,fatal="",loaded=false,toastTimer=0,lockH=1,stSig="";
-const queue={},status={};   // status[id]: "saving" | "saved" | "bad"
-
-const nowMs=()=>Date.now()+offset;
-const tzLabel=()=>{const o=-new Date().getTimezoneOffset()/60;return "GMT"+(o>=0?"+":"−")+Math.abs(o)};
-const fmtDay=ts=>new Intl.DateTimeFormat("ru-RU",{weekday:"short",day:"numeric",month:"long"}).format(new Date(ts));
-const fmtTime=ts=>new Intl.DateTimeFormat("ru-RU",{hour:"2-digit",minute:"2-digit"}).format(new Date(ts));
-const dayKey=ts=>{const d=new Date(ts);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
-const fmtShort=ts=>new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short"}).format(new Date(ts));
-function dayWord(ts){const k=dayKey(ts),n=nowMs();return k===dayKey(n)?"сегодня":k===dayKey(n+864e5)?"завтра":k===dayKey(n-864e5)?"вчера":fmtShort(ts)}
-const fmtWhen=ts=>dayWord(ts)+", "+fmtTime(ts);
-const lockMs=()=>lockH*3600000;
-const tname=id=>{const t=tmap.get(id);return t?t.name:"—"};
-function left(ms){
-  if(ms<=0)return "";
-  const m=Math.floor(ms/60000),h=Math.floor(m/60),d=Math.floor(h/24);
-  if(d>=2)return d+" дн.";
-  if(h>=1)return h+" ч "+String(m%60).padStart(2,"0")+" м";
-  if(m>=1)return m+" мин";
-  return "меньше минуты";
-}
-
-// ---------- турнирная логика (перенесена из сайта статистики) ----------
-function baseRows(D,teams,matches){return teams.map(team=>{let w=0,dr=0,l=0,gf=0,ga=0;for(const m of matches.filter(x=>x.status==="played"&&(x.home===team.id||x.away===team.id))){const a=(m.home===team.id?m.hg:m.ag)??0,b=(m.home===team.id?m.ag:m.hg)??0;gf+=a;ga+=b;if(a>b)w++;else if(a<b)l++;else dr++}return{team,played:w+dr+l,w,d:dr,l,gf,ga,gd:gf-ga,pts:w*3+dr}})}
-const primary=(a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf;
-function standings(D,g){
-  const matches=D.matches.filter(m=>m.stage==="group"&&m.group===g);
-  if(matches.every(m=>m.status!=="played"))return baseRows(D,D.teams.filter(t=>t.group===g),matches);
-  const rows=baseRows(D,D.teams.filter(t=>t.group===g),matches).sort(primary),out=[];
-  for(let i=0;i<rows.length;){
-    let j=i+1;while(j<rows.length&&!primary(rows[i],rows[j]))j++;
-    const tied=rows.slice(i,j);
-    if(tied.length>1){
-      const ids=new Set(tied.map(r=>r.team.id));
-      const h=baseRows(D,tied.map(r=>r.team),matches.filter(m=>ids.has(m.home)&&ids.has(m.away)));
-      const look=new Map(h.map(r=>[r.team.id,r]));
-      tied.sort((a,b)=>primary(look.get(a.team.id),look.get(b.team.id))||a.team.id.localeCompare(b.team.id,undefined,{numeric:true}));
-      tied.forEach(a=>a.unresolved=tied.some(b=>b!==a&&!primary(look.get(a.team.id),look.get(b.team.id))));
-    }
-    out.push(...tied);i=j;
-  }
-  return out;
-}
-const thirdRows=D=>GROUPS.map(g=>standings(D,g)[2]).filter(Boolean).sort((a,b)=>primary(a,b)||a.team.group.localeCompare(b.team.group));
-const groupsComplete=D=>GROUPS.every(g=>{const t=D.teams.filter(x=>x.group===g),m=D.matches.filter(x=>x.stage==="group"&&x.group===g);return t.length===4&&m.length===6&&m.every(x=>x.status==="played")});
-function resolve(D,src,depth=0){
-  if(!src||depth>12)return null;
-  if(src.startsWith("team:"))return D.teams.some(t=>t.id===src.slice(5))?src.slice(5):null;
-  if(src.startsWith("g:")){if(!groupsComplete(D))return null;const[,g,p]=src.split(":"),row=standings(D,g)[Number(p)-1];return row&&!row.unresolved?row.team.id:null}
-  if(src.startsWith("third:")){if(!groupsComplete(D))return null;const rows=thirdRows(D),i=Number(src.split(":")[1])-1,row=rows[i];if(!row||row.unresolved||rows.some((r,j)=>j!==i&&!primary(row,r)))return null;return row.team.id}
-  if(src.startsWith("winner:"))return tieResult(D,src.slice(7),depth+1).winner;
-  return null;
-}
-function tieResult(D,id,depth=0){
-  const t=D.ties.find(x=>x.id===id);
-  if(!t||depth>12)return{winner:null};
-  const home=resolve(D,t.home,depth+1),away=resolve(D,t.away,depth+1);
-  const legs=D.matches.filter(m=>m.tie===id).sort((a,b)=>a.leg-b.leg);
-  const done=legs.length===2&&legs.every(m=>m.status==="played");
-  const hs=legs.reduce((n,m)=>n+(m.status==="played"?(m.leg===1?m.hg:m.ag)||0:0),0),as=legs.reduce((n,m)=>n+(m.status==="played"?(m.leg===1?m.ag:m.hg)||0:0),0);
-  let winner=null;
-  if(done&&home&&away){if(hs!==as)winner=hs>as?home:away;else{const s=legs[1];if(s.hp!=null&&s.ap!=null&&s.hp!==s.ap)winner=s.hp>s.ap?away:home}}
-  return{winner};
-}
-function matchTeams(D,m){
-  if(m.stage==="group")return[m.home||null,m.away||null];
-  const t=D.ties.find(x=>x.id===m.tie);
-  if(!t)return[null,null];
-  const h=resolve(D,t.home),a=resolve(D,t.away);
-  return m.leg===1?[h,a]:[a,h];
-}
-
-// ---------- данные ----------
-function applySchedule(s){
-  sched=s;offset=s.now-Date.now();if(Number.isFinite(s.lock_hours))lockH=s.lock_hours;
-  const D={teams:s.teams,matches:s.matches,ties:s.ties};
-  tmap=new Map(s.teams.map(t=>[t.id,t]));tiemap=new Map(s.ties.map(t=>[t.id,t]));
-  list=s.matches.map(m=>{
-    let h=null,a=null;
-    try{[h,a]=matchTeams(D,m)}catch{}
-    const ts=m.date?Date.parse(m.date):NaN;
-    return{...m,h,a,ts:Number.isFinite(ts)?ts:null};
-  });
-}
-function applyOverview(o){
-  offset=o.now-Date.now();if(Number.isFinite(o.lock_hours))lockH=o.lock_hours;
-  ov={...o};
-  for(const k of Object.keys(status))if(status[k]==="bad")delete status[k];
-}
-async function loadSchedule(){applySchedule(await rpc("pp_schedule"))}
-async function loadOverview(){applyOverview(await rpc("pp_overview",{p_init:INIT||null}))}
-async function loadLogos(){try{logos=await rpc("pp_logos")||{};if(tab==="matches")renderBody()}catch{}}
-async function loadBoard(){try{board=await rpc("pp_board",{p_init:INIT||null,p_limit:100});if(tab==="board")renderBody()}catch(e){if(tab==="board"){toast(errText(e),true)}}}
-
-async function boot(){
-  try{
-    await Promise.all([loadSchedule(),loadOverview()]);
-    fatal="";loaded=true;
-  }catch(e){
-    fatal=e.code==="not_installed"?"Конкурс прогнозов ещё не настроен. Организатору: выполните SQL из инструкции (файл setup.sql) в Supabase.":errText(e);
-  }
-  render();
-  if(loaded){loadLogos();loadBoard()}
-}
-async function syncAll(){const prev=ov.version;await loadOverview();if(ov.version!==prev||!sched)await loadSchedule()}
-const sig=()=>JSON.stringify([lockH,ov.version,ov.auth,ov.registered,ov.me,ov.picks,ov.crowd,sched&&sched.version,board&&board.rows]);
-async function poll(){
-  if(document.hidden||!loaded||Object.values(status).includes("saving"))return;
-  try{
-    const before=sig();
-    await syncAll();
-    if(tab==="board")await loadBoard();
-    if(sig()!==before)render(true);
-  }catch{}
-}
-setInterval(poll,20000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
-
-// ---------- состояние матча ----------
-function stateOf(m){
-  if(m.status==="played"&&m.hg!=null&&m.ag!=null)return "played";
-  if(!m.h||!m.a)return "tbd";
-  if(m.ts===null)return "nodate";
-  const n=nowMs();
-  if(m.ts<=n)return "live";
-  if(m.ts-lockMs()<=n)return "locked";
-  return "open";
-}
-const canPick=()=>ov.auth==="ok"&&ov.registered;
-function stageLabel(m){
-  if(m.stage==="group")return "ГРУППА "+esc(m.group);
-  const t=tiemap.get(m.tie);
-  return (t&&ROUND_NAMES[t.round]?ROUND_NAMES[t.round]:"ПЛЕЙ-ОФФ")+" · МАТЧ "+esc(m.leg||"");
-}
-function badge(id){
-  const t=tmap.get(id);if(!t)return `<span class="bdg">?</span>`;
-  const img=logos[id];
-  if(img&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(img))return `<span class="bdg"><img src="${img}" alt=""></span>`;
-  const ini=t.name.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
-  return `<span class="bdg">${esc(ini)}</span>`;
-}
-function team(id){const t=tmap.get(id);return `<div class="tm">${badge(id)}<b>${esc(t?t.name:"—")}</b>${t&&t.owner?`<small>${esc(t.owner)}</small>`:""}</div>`}
-const outcomeOf=m=>m.hg>m.ag?"h":m.hg<m.ag?"a":"d";
-
-function pickHtml(m,st){
-  const p=ov.picks[m.id]||{};
-  return `<div class="pk">
-  <div class="lbl"><span>Исход матча</span><em>+1</em></div>
-  <div class="seg">${["h","d","a"].map(k=>`<button type="button" class="${p.o===k?"on":""}" data-act="o" data-id="${esc(m.id)}" data-v="${k}">${OUT[k]}</button>`).join("")}</div>
-  <div class="lbl"><span>Тотал голов · диапазон</span><em>+1</em></div>
-  <div class="num">${TOTALS.map(r=>`<button type="button" class="${p.t===r.v?"on":""}" data-act="t" data-id="${esc(m.id)}" data-v="${r.v}">${r.l}</button>`).join("")}</div>
-  </div>`;
-}
-function footHtml(m,st){
-  const s=status[m.id];
-  const sv=s==="saving"?`<span class="sv">сохраняю…</span>`:s==="bad"?`<span class="sv bad">не сохранено</span>`:(ov.picks[m.id]&&(ov.picks[m.id].o||ov.picks[m.id].t!=null))?`<span class="sv">✓ ${ov.picks[m.id].o&&ov.picks[m.id].t!=null?"прогноз принят":"ещё выберите "+(ov.picks[m.id].o?"тотал":"исход")}</span>`:`<span class="sv bad">нет прогноза</span>`;
-  return `<footer class="m-f"><span class="cd" data-closes="${m.ts-lockMs()}">${closeText(m)}</span>${sv}</footer>`;
-}
-function closeText(m){
-  if(m.ts===null)return "";
-  const lt=m.ts-lockMs(),l=left(lt-nowMs());
-  return "Приём закроется "+dayWord(lt)+" в "+fmtTime(lt)+(l?" · осталось "+l:"");
-}
-function crowdHtml(id){
-  const c=ov.crowd[id];if(!c||!c.n)return "";
-  const pc=k=>Math.round(c[k]*100/c.n);
-  const h=pc("h"),d=pc("d"),a=Math.max(0,100-h-d);
-  return `<div class="crowd"><div class="lbl"><span>Как проголосовали</span><span>${c.n} прогн.</span></div><div class="bar" style="margin-top:6px"><i class="h" style="width:${h}%"></i><i class="d" style="width:${d}%"></i><i class="a" style="width:${a}%"></i></div><div class="cl"><span>П1 ${h}%</span><span>Х ${d}%</span><span>П2 ${a}%</span></div></div>`;
-}
-function myHtml(m,st){
-  const p=ov.picks[m.id];
-  if(ov.auth!=="ok"||!ov.registered)return "";
-  if(!p||(!p.o&&p.t==null))return `<div class="my"><span class="lab">Ваш прогноз</span><span style="color:var(--muted)">Вы не делали прогноз на этот матч</span></div>`;
-  const played=st==="played";
-  const oTag=p.o?`<span class="tag ${played?(p.ook?"ok":"no"):""}">${OUT[p.o]}${played?(p.ook?" ✓":""):""}</span>`:`<span class="tag no">без исхода</span>`;
-  const tTag=p.t!=null?`<span class="tag ${played?(p.tok?"ok":"no"):""}">${tLabel(p.t)} гол.${played?(p.tok?" ✓":""):""}</span>`:`<span class="tag no">без тотала</span>`;
-  const pts=played?`<span class="pts ${p.pts>0?"win":""}">${p.pts>0?"+":""}${p.pts??0}</span>`:"";
-  return `<div class="my"><span class="lab">Ваш прогноз</span><span class="tags">${oTag}${tTag}</span>${pts}</div>`;
-}
-function cardHtml(m){
-  const st=stateOf(m),x2=m.stage==="playoff"?`<span class="x2">×${MULT}</span>`:"";
-  const when=m.ts!==null?fmtDay(m.ts)+" · "+fmtTime(m.ts):"время уточняется";
-  const head=`<header class="m-h"><span class="stg">${stageLabel(m)}${x2}</span><span>${esc(m.ts!==null?fmtTime(m.ts):"")}</span></header>`;
-  const A=(cls)=>`<article class="m${cls}" data-st="${st}" data-mid="${esc(m.id)}">`;
-  const teams=(mid)=>`<div class="m-t">${team(m.h)}${mid}${team(m.a)}</div>`;
-  if(st==="played"){
-    const pen=(m.hp!=null&&m.ap!=null)?`<small>пен. ${esc(m.hp)}:${esc(m.ap)}</small>`:"";
-    return `${A("")}${head}${teams(`<div class="sc">${m.hg}<i>:</i>${m.ag}${pen}</div>`)}<div class="res">Итог · ${OUT[outcomeOf(m)]} · тотал ${m.hg+m.ag}</div>${myHtml(m,st)}${crowdHtml(m.id)}</article>`;
-  }
-  if(st==="live")return `${A("")}${head}${teams(`<div class="vs">VS</div>`)}<div class="res">Матч начался · приём закрыт, ждём результат</div>${myHtml(m,st)}${crowdHtml(m.id)}</article>`;
-  if(st==="locked")return `${A(" locked")}${head}${teams(`<div class="vs">VS</div>`)}<div class="res">Приём прогнозов закрыт · матч ${esc(dayWord(m.ts))} в ${esc(fmtTime(m.ts))}</div>${myHtml(m,st)}${crowdHtml(m.id)}</article>`;
-  if(st==="open")return `${A(" open")}${head}${teams(`<div class="vs">VS</div>`)}${pickHtml(m,st)}${footHtml(m,st)}</article>`;
-  return `${A(" dim")}${head}${teams(`<div class="vs">VS</div>`)}<div class="res">${st==="nodate"?"Время матча уточняется":"Пара определится позже"}</div></article>`;
-}
-function updateCard(id){
-  const m=list.find(x=>x.id===id),el=root.querySelector(`[data-mid="${CSS.escape(id)}"]`);
-  if(!m||!el)return;
-  const t=document.createElement("div");t.innerHTML=cardHtml(m);
-  el.replaceWith(t.firstElementChild);
-}
-
-// ---------- экраны ----------
-function bannerHtml(){
-  if(fatal)return `<div class="banner err"><b>Нет данных</b><p>${esc(fatal)}</p><button class="cta ghost" data-act="retry">Повторить</button></div>`;
-  if(!INIT)return `<div class="banner"><b>Откройте в Telegram</b><p>Чтобы делать прогнозы и участвовать в конкурсе, откройте это приложение через нашего бота в Telegram. Здесь вы можете смотреть расписание и результаты.</p></div>`;
-  if(ov.auth==="expired")return `<div class="banner err"><b>Сессия устарела</b><p>Закройте приложение и откройте его заново.</p></div>`;
-  if(ov.auth==="bot_token_not_set")return `<div class="banner err"><b>Конкурс ещё не запущен</b><p>Организатор не завершил настройку. Загляните позже.</p></div>`;
-  if(ov.auth==="bad_hash"||ov.auth==="bad_init_data")return `<div class="banner err"><b>Не удалось войти</b><p>Не получилось подтвердить аккаунт Telegram. Откройте приложение через бота.</p></div>`;
-  if(ov.auth==="ok"&&!ov.registered)return `<div class="banner"><b>Участвуйте в конкурсе прогнозов</b><p>Угадывайте исход и количество голов в матчах турнира. Лучший по очкам получит призы от спонсоров.</p><button class="cta" data-act="register">Участвовать</button><small>Нажимая кнопку, вы соглашаетесь, что ваше имя и @username будут видны в таблице лидеров.</small></div>`;
-  return "";
-}
-function matchesHtml(){
-  const chips=`<div class="chips">${[["soon","Ближайшие"],["all","Расписание"],["mine","Мои"],["done","Итоги"]].map(([k,t])=>`<button type="button" class="${filter===k?"on":""}" data-act="filter" data-v="${k}">${t}</button>`).join("")}</div>`;
-  if(!sched)return chips+`<div class="loading">ЗАГРУЖАЕМ РАСПИСАНИЕ…</div>`;
-  if(filter==="all")return chips+scheduleHtml();
-  let items=list.map(m=>({m,st:stateOf(m)}));
-  let note="";
-  if(filter==="soon"){
-    const tbd=items.filter(x=>x.st==="tbd").length;
-    items=items.filter(x=>x.st==="open"||x.st==="locked"||x.st==="live"||x.st==="nodate");
-    items.sort((a,b)=>(a.m.ts??Infinity)-(b.m.ts??Infinity));
-    if(tbd)note=`<p class="note">Ещё ${tbd} матч(ей) плей-офф: пары определятся по итогам предыдущих этапов.</p>`;
-  }else if(filter==="mine"){
-    items=items.filter(x=>{const p=ov.picks[x.m.id];return p&&(p.o||p.t!=null)});
-    items.sort((a,b)=>(b.m.ts??0)-(a.m.ts??0));
-  }else{
-    items=items.filter(x=>x.st==="played");
-    items.sort((a,b)=>(b.m.ts??0)-(a.m.ts??0));
-  }
-  if(!items.length){
-    const t=filter==="soon"?"Сейчас нет матчей для прогноза. Загляните позже: организатор добавит расписание.":filter==="mine"?"Вы ещё не сделали ни одного прогноза.":"Сыгранных матчей пока нет.";
-    return chips+`<div class="empty">${t}</div>`+note;
-  }
-  let html=chips+`<div class="tzline">Время указано по вашему часовому поясу (${tzLabel()}). Приём прогнозов закрывается за ${lockH} ч до начала матча.</div>`,lastKey="";
-  for(const {m} of items){
-    const key=m.ts===null?"none":dayKey(m.ts);
-    if(key!==lastKey){html+=`<div class="day">${m.ts===null?"Время уточняется":esc(fmtDay(m.ts))}</div>`;lastKey=key}
-    html+=cardHtml(m);
-  }
-  return html+note;
-}
-function rowHtml(m,st){
-  const p=ov.picks[m.id],has=p&&(p.o||p.t!=null);
-  const names=m.h&&m.a?`<b>${esc(tname(m.h))}</b><i>—</i><b>${esc(tname(m.a))}</b>`:`<b class="mu">Пара определится позже</b>`;
-  let right="";
-  if(st==="played")right=`<span class="sr-sc">${m.hg}:${m.ag}${p&&p.pts!=null?`<small>${p.pts>0?"+":""}${p.pts} очк.</small>`:""}</span>`;
-  else if(st==="open")right=has&&p.o&&p.t!=null?`<span class="sr-s ok">✓ прогноз</span>`:`<span class="sr-s todo">прогноз →</span>`;
-  else if(st==="locked")right=`<span class="sr-s">приём закрыт</span>`;
-  else if(st==="live")right=`<span class="sr-s">идёт</span>`;
-  const inner=`<span class="sr-t">${m.ts!==null?esc(fmtTime(m.ts)):"—"}</span><span class="sr-m"><span class="sr-n">${names}</span><small>${stageLabel(m)}${m.stage==="playoff"?" · ×"+MULT:""}</small></span>${right}`;
-  return st==="open"?`<button type="button" class="sr" data-act="goto" data-id="${esc(m.id)}">${inner}</button>`:`<div class="sr">${inner}</div>`;
-}
-function scheduleHtml(){
-  const items=list.map(m=>({m,st:stateOf(m)}));
-  const dated=items.filter(x=>x.m.ts!==null).sort((a,b)=>a.m.ts-b.m.ts||String(a.m.id).localeCompare(String(b.m.id)));
-  const nodate=items.filter(x=>x.m.ts===null&&x.st==="nodate");
-  const tbd=items.filter(x=>x.m.ts===null&&x.st!=="nodate").length;
-  if(!dated.length&&!nodate.length&&!tbd)return `<div class="empty">Расписание пока пустое. Организатор добавит матчи на сайте турнира.</div>`;
-  let html=`<div class="tzline">Время указано по вашему часовому поясу (${tzLabel()})</div>`,key="",rows="";
-  const flush=()=>{if(rows)html+=`<div class="sgrp">${rows}</div>`;rows=""};
-  for(const {m,st} of dated){
-    const k=dayKey(m.ts);
-    if(k!==key){flush();html+=`<div class="day">${esc(fmtDay(m.ts))}</div>`;key=k}
-    rows+=rowHtml(m,st);
-  }
-  flush();
-  if(nodate.length){html+=`<div class="day">Время уточняется</div><div class="sgrp">${nodate.map(x=>rowHtml(x.m,x.st)).join("")}</div>`}
-  if(tbd)html+=`<p class="note">Ещё ${tbd} матч(ей) плей-офф: пары и время появятся по итогам предыдущих этапов.</p>`;
-  return html+`<p class="note">Расписание и результаты подтягиваются с сайта статистики турнира и обновляются автоматически.</p>`;
-}
-function histRow(m,st){
-  const p=ov.picks[m.id]||{},x2=m.stage==="playoff"?`<span class="x2">×${MULT}</span>`:"";
-  const when=m.ts!==null?fmtShort(m.ts)+" · "+fmtTime(m.ts):"время уточняется";
-  const mid=st==="played"?`<div class="sc sm">${m.hg}<i>:</i>${m.ag}</div>`:`<div class="vs">VS</div>`;
-  const names=m.h&&m.a?`<div class="hx-t"><b>${esc(tname(m.h))}</b>${mid}<b>${esc(tname(m.a))}</b></div>`:`<div class="hx-t"><b>Пара уточняется</b></div>`;
-  let res="";
-  if(st==="played"){const pen=(m.hp!=null&&m.ap!=null)?" · пен. "+m.hp+":"+m.ap:"";res=`Итог · ${OUT[outcomeOf(m)]} · тотал ${m.hg+m.ag}${pen}`}
-  else if(st==="open")res="Можно изменить: "+closeText(m).replace(/^Приём закроется/,"приём закроется");
-  else if(st==="locked")res=`Приём закрыт · матч ${dayWord(m.ts)} в ${fmtTime(m.ts)}`;
-  else res="Матч начался · ждём результат";
-  const left=p.at?`Принят ${esc(fmtWhen(p.at))}`:"";
-  const btn=st==="open"?`<button type="button" class="lnk" data-act="edit" data-id="${esc(m.id)}">Изменить</button>`:"";
-  return `<article class="m" data-st="${st}">
-  <header class="m-h"><span class="stg">${stageLabel(m)}${x2}</span><span>${esc(when)}</span></header>${names}
-  <div class="res">${esc(res)}</div>${myHtml(m,st)}
-  ${left||btn?`<footer class="m-f"><span class="cd">${left}</span>${btn}</footer>`:""}</article>`;
-}
-function historyHtml(){
-  const head=`<div class="eyebrow">МОИ ПРОГНОЗЫ</div><h1 class="mono">История</h1><p class="lead">Все ваши прогнозы с реальным счётом матчей и набранными очками. История хранится на сервере и привязана к вашему аккаунту Telegram.</p>`;
-  if(!canPick())return head+bannerHtml()+`<div class="empty">История появится после регистрации и первых прогнозов.</div>`;
-  if(!sched)return head+`<div class="loading">ЗАГРУЖАЕМ…</div>`;
-  const all=list.map(m=>({m,st:stateOf(m),p:ov.picks[m.id]})).filter(x=>x.p&&(x.p.o||x.p.t!=null));
-  if(!all.length)return head+`<div class="empty">Вы ещё не сделали ни одного прогноза.</div><button class="cta" data-act="tab" data-v="matches">К матчам</button>`;
-  const done=all.filter(x=>x.st==="played").sort((a,b)=>(b.m.ts??0)-(a.m.ts??0));
-  const wait=all.filter(x=>x.st!=="played").sort((a,b)=>(a.m.ts??Infinity)-(b.m.ts??Infinity));
-  const n=done.length,o=done.filter(x=>x.p.ook).length,t=done.filter(x=>x.p.tok).length,b=done.filter(x=>x.p.ook&&x.p.tok).length;
-  const playedAll=list.filter(m=>stateOf(m)==="played").length,missed=Math.max(0,playedAll-n);
-  const pts=ov.me?ov.me.points:done.reduce((s,x)=>s+(x.p.pts||0),0);
-  const sum=`<div class="sum"><div><b class="mono">${esc(pts)}</b><span>очков</span></div><div><b class="mono">${all.length}</b><span>прогнозов</span></div><div><b class="mono">${o}/${n}</b><span>исходов угадано</span></div><div><b class="mono">${t}/${n}</b><span>тоталов угадано</span></div></div>`;
-  const sub=n?`Сыграно матчей: ${playedAll}. Оба прогноза угаданы в ${b} из ${n}${missed?" · без прогноза: "+missed:""}.`:"Сыгранных матчей с вашими прогнозами пока нет.";
-  let html=head+sum+`<p class="note">${sub}</p>`;
-  if(wait.length)html+=`<div class="day">Ждут матча · ${wait.length}</div>`+wait.map(x=>histRow(x.m,x.st)).join("");
-  if(done.length)html+=`<div class="day">Сыграны · ${done.length}</div>`+done.map(x=>histRow(x.m,x.st)).join("");
-  return html;
-}
-function boardHtml(){
-  if(!board)return `<div class="loading">ЗАГРУЖАЕМ ТАБЛИЦУ…</div>`;
-  const me=board.me;
-  const meCard=me?`<div class="mecard"><div class="big">${esc(me.rank)}<small>МЕСТО</small></div><b>${esc(me.name)}</b><span>${esc(me.points)} очк. · угадано исход+тотал: ${esc(me.both)} · сыграно матчей: ${esc(me.played)}</span></div>`:"";
-  const rows=board.rows.length?`<ul class="board">${board.rows.map(r=>`<li class="lb ${r.me?"me":""} ${r.rank<=3?"top3":""}"><span class="rk">${esc(r.rank)}</span><span class="nm"><b>${esc(r.name)}</b>${r.username?`<small>@${esc(r.username)}</small>`:""}</span><span class="pt">${esc(r.points)}</span></li>`).join("")}</ul>`:`<div class="empty">Пока никто не участвует. Станьте первым!</div>`;
-  const share=APP_LINK?`<button class="cta ghost" data-act="share">Пригласить друзей</button>`:"";
-  return `<div class="eyebrow">ТАБЛИЦА ЛИДЕРОВ</div><h1 class="mono">Лидеры конкурса</h1><p class="lead">Участников: ${esc(board.total)}. Очки считаются автоматически после каждого матча.</p>${meCard}${rows}${share}`;
-}
-function rulesHtml(){
-  return `<div class="eyebrow">КОНКУРС ПРОГНОЗОВ</div><h1 class="mono">Правила</h1><p class="lead">Пиалиста — конкурс прогнозов турнира Пиала Cup II. Угадывайте результаты матчей и боритесь за призы от спонсоров.</p>
-  <div class="rules">
-   <div class="card"><h2 class="mono">Очки за матч</h2><table class="pt-table">
-     <tr><td>Угадан исход (П1 / Х / П2)</td><td>+1</td></tr>
-     <tr><td>Угадан диапазон голов в матче</td><td>+1</td></tr>
-     <tr><td>Бонус, если угаданы оба прогноза</td><td>+1</td></tr>
-     <tr><td>Максимум за матч группового этапа</td><td>3</td></tr>
-     <tr><td>Матчи плей-офф: все очки ×${MULT}</td><td>до ${3*MULT}</td></tr></table></div>
-   <div class="card"><h2 class="mono">Как это работает</h2><ul>
-     <li>Выберите исход и диапазон голов (сумма голов обеих команд) в каждом матче: 0–3, 4–6, 7–9, 10–12 или 13+.</li>
-     <li>Прогноз можно менять сколько угодно раз до закрытия приёма. Приём закрывается за ${lockH} ч до начала матча: так мы защищаемся от переносов и матчей, сыгранных раньше срока. Время закрытия указано в карточке матча.</li>
-     <li>Если матч переносят, срок закрытия пересчитывается по новому времени.</li>
-     <li>Все ваши прогнозы, реальный счёт и очки сохраняются во вкладке «История».</li>
-     <li>Исход и тотал считаются по результату матча без серии пенальти. В плей-офф прогнозируется каждый матч отдельно.</li>
-     <li>Расписание и результаты подтягиваются с сайта турнира автоматически.</li>
-     <li>При равенстве очков выше тот, у кого больше матчей с угаданными исходом и тоталом, затем больше угаданных исходов, затем тоталов.</li>
-     <li>Конкурс бесплатный: это игра на знание турнира, ставки на деньги не принимаются.</li></ul></div>
-   <div class="card"><h2 class="mono">Призы</h2><ul>${PRIZES.map(p=>`<li><b>${esc(p.place)}</b>: ${esc(p.text)}</li>`).join("")}</ul><p style="margin-top:10px;color:var(--muted);font-size:13px">Победитель определяется по итогам всего турнира. Организатор свяжется с ним в Telegram.</p></div>
-  </div>`;
-}
-function headerHtml(){
-  const chip=ov.registered&&ov.me?`<span class="me-chip">★ ${esc(ov.me.points)} · #${esc(ov.me.rank)}</span>`:"";
-  return `<div class="top-in"><span class="logo"><img src="${LOGO}" alt=""></span><div class="ttl"><b class="mono">Пиалиста</b><small>ПИАЛА CUP II</small></div>${chip}</div>`;
-}
-function navHtml(){
-  return `<nav class="nav"><div class="nav-in">${[["matches","Матчи"],["board","Лидеры"],["history","История"],["rules","Правила"]].map(([k,t])=>`<button type="button" class="${tab===k?"on":""}" data-act="tab" data-v="${k}">${t}</button>`).join("")}</div></nav>`;
-}
-function bodyHtml(){
-  if(tab==="board")return bannerHtml()+boardHtml();
-  if(tab==="rules")return rulesHtml();
-  if(tab==="history")return historyHtml();
-  return `<div class="eyebrow">ПРОГНОЗЫ НА МАТЧИ</div><h1 class="mono">Угадай счёт</h1><p class="lead">Исход, количество голов и призы от спонсоров.</p>`+bannerHtml()+matchesHtml();
-}
-function renderBody(){const el=$("body");if(el)el.innerHTML=bodyHtml()}
-function render(soft){
-  if(soft&&$("body")){
-    // мягкое обновление: меняем только то, что видно, и сохраняем прокрутку
-    const y=scrollY;
-    $("hdr").innerHTML=headerHtml();renderBody();scrollTo(0,y);
-    return;
-  }
-  root.innerHTML=`<div class="top" id="hdr">${headerHtml()}</div><main class="main" id="body">${bodyHtml()}</main>`+navHtml();
-}
-
-// ---------- действия ----------
-function toast(text,bad){
-  document.querySelectorAll(".toast").forEach(n=>n.remove());
-  const t=document.createElement("div");t.className="toast"+(bad?" err":"");t.setAttribute("role","status");t.textContent=text;document.body.appendChild(t);
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.remove(),2800);
-}
-function enqueue(id,job){queue[id]=(queue[id]||Promise.resolve()).then(job,job)}
-function setPick(id,field,value){
-  if(ov.auth!=="ok"||!ov.registered){
-    haptic("warning");toast(ov.auth==="none"?"Откройте приложение в Telegram, чтобы делать прогнозы":ov.auth==="ok"?"Сначала нажмите «Участвовать»":errText({code:ov.auth}),true);
-    if(ov.auth==="ok")scrollTo({top:0,behavior:"smooth"});
-    return;
-  }
-  const m=list.find(x=>x.id===id);
-  if(!m||stateOf(m)!=="open"){toast(ERR.closed,true);haptic("error");syncAll().then(()=>render(true)).catch(()=>{});return}
-  const cur=ov.picks[id]||{o:null,t:null},prev=cur[field];
-  if(prev===value)return;
-  ov.picks[id]={...cur,[field]:value};status[id]="saving";updateCard(id);haptic("select");
-  enqueue(id,async()=>{
-    try{
-      const r=await rpc("pp_pick",{p_init:INIT,p_match:id,p_outcome:field==="o"?value:null,p_total:field==="t"?value:null});
-      ov.picks[id]={...ov.picks[id],o:r.o,t:r.t,at:r.at};status[id]="saved";haptic("success");
-    }catch(e){
-      const p={...(ov.picks[id]||{}),[field]:prev};
-      if(p.o==null&&p.t==null)delete ov.picks[id];else ov.picks[id]=p;
-      status[id]="bad";haptic("error");toast(errText(e),true);
-      if(e.code==="closed"||e.code==="no_match")syncAll().then(()=>render(true)).catch(()=>{});
-    }
-    updateCard(id);
-  });
-}
-async function register(){
-  if(!INIT)return;
-  const btn=root.querySelector('[data-act="register"]');if(btn)btn.disabled=true;
-  try{
-    applyOverview(await rpc("pp_register",{p_init:INIT}));
-    haptic("success");toast("Вы в игре! Делайте прогнозы");
-    loadBoard();render();
-  }catch(e){
-    haptic("error");toast(errText(e),true);if(btn)btn.disabled=false;
-  }
-}
-root.addEventListener("click",ev=>{
-  const el=ev.target.closest("[data-act]");if(!el||el.disabled)return;
-  const a=el.dataset.act,v=el.dataset.v;
-  if(a==="tab"){tab=v;haptic("select");render();scrollTo(0,0);if(v==="board")loadBoard();return}
-  if(a==="filter"){filter=v;haptic("select");renderBody();return}
-  if(a==="o")return setPick(el.dataset.id,"o",v);
-  if(a==="t")return setPick(el.dataset.id,"t",Number(v));
-  if(a==="register")return register();
-  if(a==="goto"||a==="edit"){
-    haptic("select");
-    if(a==="goto"){filter="soon";renderBody()}else{tab="matches";filter="mine";render()}
-    const card=root.querySelector(`[data-mid="${CSS.escape(el.dataset.id)}"]`);
-    if(card)card.scrollIntoView({block:"center"});else scrollTo(0,0);
-    return;
-  }
-  if(a==="retry"){fatal="";render();boot();return}
-  if(a==="share"){
-    const url="https://t.me/share/url?url="+encodeURIComponent(APP_LINK)+"&text="+encodeURIComponent("Пиалиста — прогнозы на Пиала Cup II. Присоединяйся и выигрывай призы от спонсоров!");
-    if(TG&&TG.openTelegramLink)tgTry(()=>TG.openTelegramLink(url));else window.open(url,"_blank");
-  }
-});
-// обратный отсчёт: обновляем подписи; когда матч начался — перерисовываем карточку
-setInterval(()=>{
-  if(!sched)return;
-  const s=list.map(m=>stateOf(m)).join();
-  const busy=Object.values(status).includes("saving");
-  if(stSig&&s!==stSig&&!busy){stSig=s;render(true);return}   // матч перешёл в новое состояние (приём закрыт / начался)
-  stSig=s;
-  document.querySelectorAll("[data-closes]").forEach(el=>{
-    const card=el.closest("article[data-mid]"),m=card&&list.find(x=>x.id===card.dataset.mid);
-    if(m)el.textContent=closeText(m);
-  });
-},15000);
-
-boot();
+function results(){const target=document.getElementById("card-results");if(!target)return;if(query.trim().length<2&&!minRating&&!maxRating&&!positionFilter){target.innerHTML='<div class="blank compact">Введите имя (от двух символов) или задайте рейтинг либо позицию.</div>';return}const used=new Set(state.picks.map(p=>card(p.cardId)?.name.trim().toLowerCase())),q=query.trim().toLowerCase(),items=cards.filter(c=>!used.has(c.name.trim().toLowerCase())&&(q.length<2||c.name.toLowerCase().includes(q)||c.version.toLowerCase().includes(q)||c.position.toLowerCase().includes(q))&&(!minRating||c.rating>=Number(minRating))&&(!maxRating||c.rating<=Number(maxRating))&&(!positionFilter||c.position===positionFilter)).sort((a,b)=>b.rating-a.rating||a.name.localeCompare(b.name)).slice(0,80),me=person(session.id),mine=me?owned(me.id):[];target.innerHTML=items.length?`<div class="card-results">${items.map(c=>{const reason=me?canTake(me.rank,mine,c):"Войдите как участник";return `<div class="card-result"><span class="card-rating">${c.rating}</span><div><strong>${esc(c.name)}</strong><small>${esc(c.version)} · ${esc(c.position)}</small></div><button type="button" data-action="pick" data-id="${c.id}" ${!isMyTurn()||reason?"disabled":""} title="${esc(reason||"")}">Выбрать →</button></div>`}).join("")}</div>`:'<div class="blank compact">Подходящих свободных футболистов нет.</div>'}
+function rosterGrid(id){const list=owned(id);return `<div class="panel roster-panel"><div class="roster-header"><div><span class="eyebrow">УРОВЕНЬ ${tier(person(id)?.rank||id)}</span><h2>${esc(person(id)?.name||`Участник ${id}`)}</h2></div><span class="pill">${list.length} / 18</span></div><div class="roster-cards">${Array.from({length:18},(_,i)=>`<div class="${list[i]?"roster-card":"roster-card empty-card"}"><span class="slot">${String(i+1).padStart(2,"0")}</span>${list[i]?`<strong>${esc(list[i].name)}</strong><small>Пик #${list[i].number} · ${esc(list[i].version)} · ${esc(list[i].position)}</small><b>${list[i].rating}</b>`:"<span>Свободный слот</span>"}</div>`).join("")}</div></div>`}
+function mineView(){if(session.role!=="participant")return '<div class="empty">Войдите по личному коду.</div>';return `<div class="eyebrow">ЛИЧНЫЙ СОСТАВ · УРОВЕНЬ ${tier(person(session.id)?.rank||1)}</div><div class="headline"><div><h1>Мой состав<span class="gold">.</span></h1><p>Состав хранится в общей базе и остаётся доступен после завершения драфта. Формацию и 11+7 вы выбираете самостоятельно.</p></div></div>${rosterGrid(session.id)}`}
+function boardView(){return `<div class="eyebrow">ВСЕ 18 РАУНДОВ</div><div class="headline"><div><h1>Доска драфта<span class="gold">.</span></h1><p>Очередь змейкой по рангу: в нечётных раундах от ранга 24 к рангу 1, в чётных — от ранга 1 к рангу 24.</p></div><span class="pill">${state.picks.length} / ${TOTAL} ПИКОВ</span></div><div class="board-wrap"><table class="board"><thead><tr><th>РАУНД</th>${Array.from({length:PEOPLE},(_,i)=>`<th>${String(i+1).padStart(2,"0")}</th>`).join("")}</tr></thead><tbody>${Array.from({length:ROUNDS},(_,r)=>`<tr><th>${String(r+1).padStart(2,"0")}</th>${Array.from({length:PEOPLE},(_,i)=>{const number=r*PEOPLE+i+1,p=state.picks[number-1],c=p?card(p.cardId):null,id=nextId(number-1);return `<td class="${p?"filled":number===state.picks.length+1?"current":""}"><small>#${number} · ${esc(person(id)?.name||id)}</small><strong>${c?esc(c.name):"—"}</strong>${c?`<em>${c.rating} · ${esc(c.position)}</em>`:""}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
+function rostersView(){return `<div class="eyebrow">СОСТАВЫ УЧАСТНИКОВ</div><div class="headline"><div><h1>Все команды<span class="gold">.</span></h1><p>18 карточек на участника. Формацию каждый выбирает сам.</p></div></div><div class="roster-layout"><div class="roster-names">${Array.from({length:PEOPLE},(_,i)=>{const id=i+1;return `<button type="button" data-action="roster" data-id="${id}" class="${roster===id?"selected":""}"><span>${String(id).padStart(2,"0")}</span>${esc(person(id)?.name||`Участник ${id}`)}<small>${owned(id).length}/18</small></button>`}).join("")}</div>${rosterGrid(roster)}</div>`}
+function adminView(){if(session.role!=="admin")return `<div class="eyebrow">ДОСТУП ДЛЯ ОРГАНИЗАТОРА</div><div class="headline"><div><h1>Управление<span class="gold">.</span></h1><p>Введите код организатора.</p></div></div><section class="panel entry"><div class="panel-title">ВХОД ОРГАНИЗАТОРА</div>${loginForm(true)}</section>`;const edit=state.participants.length?state.participants:Array.from({length:PEOPLE},(_,i)=>({id:i+1,name:`Участник ${String(i+1).padStart(2,"0")}`,rank:i+1}));return `<div class="eyebrow">ПАНЕЛЬ ОРГАНИЗАТОРА</div><div class="headline"><div><h1>Управление<span class="gold">.</span></h1><p>Настройте участников, карточки и эфир. Все изменения сразу сохраняются в общей базе и видны всем участникам.</p></div></div><div class="admin-grid">
+<section class="panel admin-panel"><div class="panel-title">01 / УЧАСТНИКИ И ЛИЧНЫЕ КОДЫ</div><p>Ранг 1 — сильнейший, 24 — слабейший. Очередь строится по рангу: первым выбирает ранг 24, последним в первом раунде — ранг 1, во втором раунде наоборот. Порядок строк на очередь не влияет. После сохранения прежние коды участников перестают работать.</p><div class="people-grid" id="people-grid">${edit.map(p=>`<div class="person-input person-row"><span>${String(p.id).padStart(2,"0")}</span><input class="person-name" value="${esc(p.name)}" aria-label="Имя участника ${p.id}"><label>ранг <input class="person-rank" type="number" min="1" max="24" value="${p.rank}"></label></div>`).join("")}</div><div class="actions"><button class="primary" data-action="save-people" ${state.picks.length||state.status==="live"?"disabled":""}>Сохранить и выдать коды →</button></div>${issuedCodes.length?`<div class="codes-table"><strong>Сохраните коды сейчас</strong><table><thead><tr><th>№</th><th>Участник</th><th>Код</th></tr></thead><tbody>${issuedCodes.map(x=>`<tr><td>${x.id}</td><td>${esc(x.name)}</td><td><code>${x.code}</code></td></tr>`).join("")}</tbody></table></div><div class="actions"><button class="ghost" data-action="download-codes">Скачать CSV с кодами</button></div>`:""}</section>
+<section class="panel admin-panel"><div class="panel-title">02 / ПУЛ КАРТОЧЕК</div><p>Загружено ${cards.length} карточек. Базовый пул включает 2361 мужских карточек Gold, Silver и Inform (без икон), имена — привычные, латиницей. Можно добавить свои строки CSV: <code>name;version;rating;position</code>.</p><textarea id="card-csv" aria-label="CSV карточек" placeholder="Name;Version;Rating;Position\nMartin Odegaard;Gold;84;CM"></textarea><div class="actions"><button class="primary" data-action="upload" ${state.picks.length?"disabled":""}>Загрузить карточки →</button></div></section>
+<section class="panel admin-panel"><div class="panel-title">03 / УПРАВЛЕНИЕ ЭФИРОМ</div><p>Статус: ${esc(statusText())}. Для запуска нужны 24 участника и минимум 432 уникальные карточки, включая достаточное число обязательных рейтингов.</p><div class="actions"><button class="primary" data-action="start" ${state.status==="live"?"disabled":""}>Запустить / продолжить</button><button class="ghost" data-action="pause" ${state.status!=="live"?"disabled":""}>Пауза</button><button class="ghost" data-action="undo" ${state.status==="live"||!state.picks.length?"disabled":""}>Отменить последний пик</button><button class="ghost" data-action="reset">Новый драфт · очистить пики</button></div><div class="actions"><button class="ghost" data-action="export-picks">Скачать журнал CSV</button><button class="ghost" data-action="export-state">Скачать резервную копию</button><label class="ghost" style="cursor:pointer">Восстановить копию <input id="restore-file" type="file" accept="application/json,.json" hidden></label></div><p class="export-note">Перед сбросом скачайте журнал или резервную копию.</p><p>Экран для OBS: <a href="?view=live" target="_blank" rel="noreferrer">открыть эфирный вид ↗</a></p></section></div>`}
+function render(){const profile=session.role==="admin"?"Организатор":session.role==="participant"?esc(person(session.id)?.name||"Участник"):"Гость";root.innerHTML=`<main class="site ${spectator?"spectator":""}"><header class="topbar"><div class="brand"><div class="brand-icon"><img src="${LOGO}" alt="Пиала CUP"></div><div><b>ПИАЛА <span>CUP</span></b><small>DRAFTS II · LIVE</small></div></div><div class="top-center"><span class="live-dot"></span> ${statusText()} <span class="top-sep">/</span> ОБЩИЙ ДРАФТ</div><div class="top-right"><span class="desktop">${profile}</span>${!spectator&&session.role?`<button class="ghost small" data-action="logout">Выйти</button>`:""}</div></header>${bannerHtml()}${spectator?"":`<nav class="mobile-nav" aria-label="Навигация">${navigation(true)}</nav>`}<div class="shell"><aside class="side"><div class="side-label">НАВИГАЦИЯ</div>${navigation()}<div class="side-divider"></div><div class="side-label">ВАШ ПРОФИЛЬ</div><div class="profile"><div class="avatar">${session.role==="admin"?"★":session.role==="participant"?esc(profile.slice(0,1)):"?"}</div><div><strong>${profile}</strong><small>${session.role==="participant"?`Уровень ${tier(person(session.id)?.rank||1)} · #${session.id}`:session.role==="admin"?"Управление драфтом":"Войдите по коду"}</small></div></div><div class="side-footer"><div class="rule-line"></div>432 ПИКА · 18 РАУНДОВ<br>11 ОСНОВА + 7 ЗАПАС</div></aside><section class="content">${notice?`<div class="notice" role="status">${esc(notice)}<button data-action="dismiss" aria-label="Закрыть">×</button></div>`:""}${spectator||tab==="live"?liveView():tab==="mine"?mineView():tab==="board"?boardView():tab==="rosters"?rostersView():adminView()}</section></div>${spectator?"":`<footer>ПИАЛА CUP DRAFTS II <span>·</span> АВТОНОМНЫЙ ДРАФТ EA FC <span>·</span> ДАННЫЕ В ОБЩЕЙ БАЗЕ</footer>`}</main>`;setupFilters();results()}
+function download(name,content,type){const blob=new Blob([content],{type}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function csvCell(value){return `"${String(value??"").replaceAll('"','""')}"`}
+function parseCSV(text){const lines=text.replace(/^\uFEFF/,"").trim().split(/\r?\n/).filter(Boolean);if(!lines.length)return[];const sep=lines[0].includes("\t")?"\t":lines[0].includes(";")?";":",";function split(line){let quoted=false,cur="",out=[];for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'&&quoted){cur+='"';i++}else if(ch==='"')quoted=!quoted;else if(ch===sep&&!quoted){out.push(cur.trim());cur=""}else cur+=ch}out.push(cur.trim());return out}let data=lines.map(split);if(/^(name|имя|игрок)$/i.test(data[0]?.[0]||""))data=data.slice(1);return data.map(([name,version,rating,position])=>({name,version,rating:Number(rating),position}))}
+async function click(event){const el=event.target.closest("[data-action]");if(!el||el.disabled)return;const action=el.dataset.action;try{
+if(action==="tab"){tab=el.dataset.tab;render();return}
+if(action==="dismiss"){notice="";render();return}
+if(action==="clear-filters"){query="";minRating="";maxRating="";positionFilter="";render();return}
+if(action==="logout"){session={role:null,id:0};clearSession();tab="live";render();return}
+if(action==="roster"){roster=Number(el.dataset.id);render();return}
+if(action==="pick"){if(!isMyTurn())throw Error("Сейчас ход другого участника");const c=card(Number(el.dataset.id)),me=person(session.id);if(!c||!me)throw Error("Карточка не найдена");if(state.picks.some(p=>card(p.cardId)?.name.trim().toLowerCase()===c.name.trim().toLowerCase()))throw Error("Этот футболист уже выбран в другой версии карточки");const problem=canTake(me.rank,owned(me.id),c);if(problem)throw Error(problem);if(!confirm(`Выбрать ${c.name} (${c.version}, ${c.rating})?`))return;const expected=state.picks.length,cid=c.id,pid=me.id,lname=c.name.trim().toLowerCase();await commit(s=>{if(s.status!=="live")throw Error("Драфт сейчас не идёт");if(s.picks.length!==expected)throw Error("Ход уже изменился: кто-то успел раньше. Обновите выбор и повторите");if(nextId(s.picks.length,s)!==pid)throw Error("Сейчас ход другого участника");if(s.picks.some(p=>p.cardId===cid||card(p.cardId)?.name.trim().toLowerCase()===lname))throw Error("Этот футболист уже выбран");s.picks.push({number:s.picks.length+1,pid,cardId:cid,at:new Date().toISOString()})});query="";render();return}
+if(session.role!=="admin")throw Error("Доступ только организатору");
+if(action==="save-people"){if(state.status==="live"||state.picks.length)throw Error("Остановите и сбросьте драфт перед заменой участников");const people=[...document.querySelectorAll(".person-row")].map((row,i)=>({id:i+1,name:row.querySelector(".person-name").value.trim(),rank:Number(row.querySelector(".person-rank").value)}));if(people.length!==PEOPLE||people.some(p=>!p.name||p.name.length>80||!Number.isInteger(p.rank)||p.rank<1||p.rank>24)||new Set(people.map(p=>p.rank)).size!==PEOPLE)throw Error("Нужны 24 имени и уникальные ранги 1–24");issuedCodes=await Promise.all(people.map(async p=>{const code=randomCode();p.codeHash=await sha(code);return{id:p.id,name:p.name,rank:p.rank,code}}));state.participants=people;await save();warn("Участники сохранены. Скачайте новые личные коды — позже они не будут показаны.");return}
+if(action==="download-codes"){if(!issuedCodes.length)throw Error("Сначала сохраните участников");download("piala-invite-codes.csv","\uFEFF"+["Порядок;Имя;Ранг;Код",...issuedCodes.map(p=>[p.id,p.name,p.rank,p.code].map(csvCell).join(";"))].join("\n"),"text/csv;charset=utf-8");return}
+if(action==="upload"){if(state.picks.length)throw Error("После первого пика менять пул нельзя");const rows=parseCSV(document.getElementById("card-csv").value);if(!rows.length)throw Error("Вставьте строки карточек");if(rows.some(c=>!c.name||!c.version||!c.position||!Number.isInteger(c.rating)||c.rating<72||c.rating>99||!(/^[\x20-\x7e]+$/).test(c.name)))throw Error("Проверьте имя латиницей, версию, позицию и рейтинг 72–99");const identities=new Map(cards.map(c=>[c.name+"\0"+c.version,c]));for(const row of rows){const old=identities.get(row.name+"\0"+row.version);if(old){if(old.id<=pool.length)state.overrides[old.id]={rating:row.rating,position:row.position};else Object.assign(state.extras[old.id-pool.length-1],{rating:row.rating,position:row.position})}else{const extra={id:pool.length+state.extras.length+1,...row};state.extras.push(extra);identities.set(row.name+"\0"+row.version,extra)}}updateCards();await save();warn(`Обработано карточек: ${rows.length}`);return}
+if(action==="start"){if(state.participants.length!==PEOPLE)throw Error("Сначала настройте 24 участников");if(cards.length<TOTAL)throw Error("Нужно не меньше 432 карточек");const low=cards.filter(c=>c.rating>=72&&c.rating<=74).length,mid=cards.filter(c=>c.rating>=75&&c.rating<=78).length;if(low<24||mid<52)throw Error("Для квот нужны минимум 24 карточки 72–74 и 52 карточки 75–78");await commit(s=>{s.status="live"});render();return}
+if(action==="pause"){await commit(s=>{s.status="paused"});render();return}
+if(action==="undo"){if(state.status==="live")throw Error("Сначала поставьте драфт на паузу");if(!state.picks.length)throw Error("Пиков ещё нет");if(!confirm("Удалить последний пик?"))return;await commit(s=>{if(s.status==="live")throw Error("Сначала поставьте драфт на паузу");if(!s.picks.length)throw Error("Пиков ещё нет");s.picks.pop()});render();return}
+if(action==="reset"){if(!confirm("Удалить все пики и начать новый драфт? Скачайте журнал заранее. Участники, их коды и карточки сохранятся."))return;await commit(s=>{s.status="paused";s.picks=[]});warn("Пики очищены. Можно заменить участников и запустить новый драфт.");return}
+if(action==="export-picks"){const lines=["№;Участник;Игрок;Версия;Рейтинг;Позиция;Время",...state.picks.map(p=>{const d=pickDetails(p);return[p.number,d.participantName,d.name,d.version,d.rating,d.position,p.at].map(csvCell).join(";")})];download("piala-picks.csv","\uFEFF"+lines.join("\n"),"text/csv;charset=utf-8");return}
+if(action==="export-state"){download("piala-draft-backup.json",JSON.stringify(state,null,2),"application/json");return}
+}catch(error){warn(error.message||"Ошибка")}}
+async function submit(event){const form=event.target.closest("form[data-form]");if(!form)return;event.preventDefault();const value=form.elements.code.value.trim().toUpperCase();try{if(!ready)throw Error("Подключаемся к базе… подождите пару секунд и повторите");const hash=await sha(value);if(form.dataset.form==="admin-login"){if(hash!==ADMIN_HASH)throw Error("Неверный код организатора");session={role:"admin",id:0,hash};tab="admin";saveSession(hash)}else if(hash===ADMIN_HASH){session={role:"admin",id:0,hash};tab="admin";saveSession(hash)}else{const p=state.participants.find(p=>p.codeHash===hash);if(!p)throw Error("Код не найден");session={role:"participant",id:p.id,hash};tab="live";saveSession(hash)}notice="";render()}catch(error){warn(error.message||"Ошибка входа")}}
+async function restore(file){if(session.role!=="admin")return;try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.participants)||!Array.isArray(data.picks)||!Array.isArray(data.extras)||data.picks.length>TOTAL||data.participants.length>PEOPLE)throw Error("Неверный формат копии");if(!confirm("Заменить текущие данные содержимым резервной копии?"))return;state={...defaultState(),...data};issuedCodes=[];updateCards();await save();warn("Резервная копия восстановлена") }catch(error){warn(error.message||"Не удалось восстановить копию")}}
+root.addEventListener("click",click);root.addEventListener("submit",submit);root.addEventListener("input",event=>{if(event.target.id==="card-search"){query=event.target.value;results()}});root.addEventListener("change",event=>{if(event.target.id==="restore-file"&&event.target.files?.[0])restore(event.target.files[0]);if(event.target.id==="rating-min"){minRating=event.target.value;if(maxRating&&Number(minRating)>Number(maxRating)){maxRating="";document.getElementById("rating-max").value=""}results()}if(event.target.id==="rating-max"){maxRating=event.target.value;if(minRating&&Number(maxRating)<Number(minRating)){minRating="";document.getElementById("rating-min").value=""}results()}if(event.target.id==="position-filter"){positionFilter=event.target.value;results()}});root.addEventListener("focusout",()=>{setTimeout(()=>{if(pendingRender&&!isTyping())refresh()},700)});
+(async()=>{try{const text=document.getElementById("card-pool").textContent.trim(),bytes=Uint8Array.from(atob(text),ch=>ch.charCodeAt(0)),stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),rows=JSON.parse(await new Response(stream).text());pool=rows.map(([name,version,rating,position],i)=>({id:i+1,name,version,rating,position}));state=defaultState();updateCards();render();startSync()}catch(error){root.innerHTML=`<main class="site"><div class="empty">Не удалось загрузить автономный пул карточек: ${esc(error.message)}. Откройте файл в современном браузере.</div></main>`}})();
 })();
 </script>
 </body>
